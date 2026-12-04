@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
+Maintained 4 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
@@ -9,13 +9,13 @@ The publication batch consolidates the completed mathematics and tooling;
 resume from the [unified plan](../plans/unified-completion.md), without treating
 publication as completion of the study.
 
-**Latest study checkpoint:** 454 ZFC patterns, 15 additional diamond patterns,
-eight additional patterns under a normal binary Souslin-tree hypothesis, and
-seven additional club-guessing-star patterns: **484 checked resolutions and
-593 remaining**, out of 1,077. The seventh study is published explicitly as
-incomplete, with separate conditional counts and individual proof links.
-[Batch 7](study-automation/batch-7.md) records the publication and its validation.
-The new compact Suslin interval, product and uniform-cone transfers account for
+**4 December study checkpoint.** The connectedness, separation and covering study
+has 844 ZFC witnesses and 89 further conditional examples among 934 candidates.
+The remaining candidate raises the [dispersion-point question](../content/problems/completely-metrizable-biconnected-dispersion-point.md).
+The [promotion audit](connectedness-separation-study/zfc-19-review.md)
+records the eleven new examples, their exact profiles and the independent reviews.
+
+**[Historical batch 7](study-automation/batch-7.md).** The new compact Suslin interval, product and uniform-cone transfers account for
 five additional conditional patterns; the 454–1,077 ZFC bounds are unchanged.
 
 The three earlier candidate packages remain complete: Solomon's scattered

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ZfcDispersionTreeResolutions
-public import TopologyByExample.Wip.ZfcUltrafilterCorkscrewExample
-public import TopologyByExample.Wip.ZfcTzannesRoy
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeResolutions
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeExample
+public import TopologyByExample.Spaces.UltrafilterRoyTree
 public import TopologyByExample.Slices.ConnectednessSeparationCovering.CandidateCoverage
 
 /-!

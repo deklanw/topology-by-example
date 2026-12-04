@@ -404,8 +404,11 @@ individual spaces by several constructions, including [disjoint sums](../operato
 [indiscrete loop blow-ups](../operators/indiscrete-loop-blowup.md). Each example realises its indicated
 combination exactly, including every stated failure.
 
-In ZFC, 833 of the 934 candidate combinations are realised by the examples listed below. The
-number of combinations occurring in ZFC therefore lies between 833 and 934.
+In ZFC, 844 of the 934 candidate combinations are realised by the examples below.
+The number of combinations occurring in ZFC therefore lies between 844 and 934.
+One of these examples is the [ultrafilter corkscrew tree](../spaces/ultrafilter-corkscrew-tree/index.md),
+a regular Hausdorff space that is biconnected and countably metacompact, has no
+dispersion point, and admits only constant continuous real-valued functions.
 
 Eighty-nine further candidate combinations are realised under additional set-theoretic assumptions:
 
@@ -444,7 +447,10 @@ establish existence in ZFC or independence from ZFC.
 
 ## Status of the classification
 
-This classification is incomplete. Apart from the 833 combinations realised in ZFC and the 89
-realised conditionally, 12 candidate combinations have neither an example nor an impossibility
-proof here. A remaining candidate combination records a gap in this collection; it does not assert
-that the combination is impossible or that the question is open in the literature.
+Of the 934 candidates, 933 have examples in ZFC or under one of the stated assumptions.
+The remaining combination occurs precisely if some completely metrizable biconnected
+space with at least two points has no dispersion point. This
+[existence question](../problems/completely-metrizable-biconnected-dispersion-point.md)
+is open even for separable spaces. If a separable example is the union of two closed
+totally disconnected sets with countable intersection, their intersection
+[must be noncompact](../theorems/countable-overlap-closed-totally-disconnected-cover.md).

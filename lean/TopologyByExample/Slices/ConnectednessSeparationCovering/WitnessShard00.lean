@@ -106,6 +106,10 @@ public import TopologyByExample.Spaces.RudinStatements
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTree
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeConnected
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeCover
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeExample
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -160,6 +164,7 @@ public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenFibreResolution
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.PSpaces
@@ -42304,6 +42309,328 @@ theorem fact3645 : TopologyByExample.CountablyMetacompactSpace ℝ := by
     exact («conditional_rule.metacompact-implies-countably-metacompact» (X := X) : TopologyByExample.CountablyMetacompactSpace ℝ)
   have h8385 : TopologyByExample.CountablyMetacompactSpace ℝ := propLogic6 (TopologyByExample.CountablyMetacompactSpace ℝ) (TopologyByExample.MetacompactSpace ℝ) h8390 fact3644
   exact h8385
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3646 : T1Space TopologyByExample.UltrafilterCorkTree.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3647 : T0Space TopologyByExample.UltrafilterCorkTree.Space := by
+  have h8392 : (T1Space TopologyByExample.UltrafilterCorkTree.Space) → (T0Space TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : T1Space TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.t1-implies-t0» (X := X) : T0Space TopologyByExample.UltrafilterCorkTree.Space)
+  have h8391 : T0Space TopologyByExample.UltrafilterCorkTree.Space := propLogic6 (T0Space TopologyByExample.UltrafilterCorkTree.Space) (T1Space TopologyByExample.UltrafilterCorkTree.Space) h8392 fact3646
+  exact h8391
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3648 : RegularSpace TopologyByExample.UltrafilterCorkTree.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3649 : T25Space TopologyByExample.UltrafilterCorkTree.Space := by
+  have h8395 : (T0Space TopologyByExample.UltrafilterCorkTree.Space) → (RegularSpace TopologyByExample.UltrafilterCorkTree.Space) → (T25Space TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : T0Space TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : RegularSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.t0-regular-implies-urysohn» (X := X) : T25Space TopologyByExample.UltrafilterCorkTree.Space)
+  have h8394 : T25Space TopologyByExample.UltrafilterCorkTree.Space := propLogic35 (RegularSpace TopologyByExample.UltrafilterCorkTree.Space) (T0Space TopologyByExample.UltrafilterCorkTree.Space) (T25Space TopologyByExample.UltrafilterCorkTree.Space) h8395 fact3647 fact3648
+  exact h8394
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3650 : T2Space TopologyByExample.UltrafilterCorkTree.Space := by
+  have h8396 : (T25Space TopologyByExample.UltrafilterCorkTree.Space) → (T2Space TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : T25Space TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.urysohn-implies-t2» (X := X) : T2Space TopologyByExample.UltrafilterCorkTree.Space)
+  have h8393 : T2Space TopologyByExample.UltrafilterCorkTree.Space := propLogic6 (T2Space TopologyByExample.UltrafilterCorkTree.Space) (T25Space TopologyByExample.UltrafilterCorkTree.Space) h8396 fact3649
+  exact h8393
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3651 : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3652 : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.Space) := TopologyByExample.UltrafilterCorkTree.not_hasDispersionPoint
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3653 : ¬(Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8399 : Nonempty TopologyByExample.UltrafilterCorkTree.Space := inferInstance
+  have h8400 : (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - h8399
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    let : Nonempty TopologyByExample.UltrafilterCorkTree.Space := h8399
+    intro h1
+    let : Subsingleton TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.nonempty-subsingleton-implies-dispersion-point» (X := X) : TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.Space)
+  have h8398 : ¬(Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := propLogic3 (TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) h8400 fact3652
+  exact h8398
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3654 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8401 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.strongly-connected-functionally-hausdorff-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8397 : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic7 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) h8401 fact3651 fact3653
+  exact h8397
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3655 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8403 : (CompletelyRegularSpace TopologyByExample.UltrafilterCorkTree.Space) → (T0Space TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : CompletelyRegularSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : T0Space TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.completely-regular-t0-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8402 : ¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic29 (CompletelyRegularSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) (T0Space TopologyByExample.UltrafilterCorkTree.Space) h8403 fact3647 fact3654
+  exact h8402
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3656 : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := inferInstance
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3657 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := by
+  have h8408 : (T1Space TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : T1Space TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.t1-biconnected-implies-totally-path-disconnected» (X := X) : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8407 : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := propLogic35 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (T1Space TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8408 fact3646 fact3656
+  exact h8407
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3658 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8409 : (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.totally-path-disconnected-path-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8406 : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic9 (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8409 fact3657 fact3653
+  exact h8406
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3659 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8410 : (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.ultraconnected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8405 : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic3 (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8410 fact3658
+  exact h8405
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3660 : ¬(NormalSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8411 : (NormalSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : NormalSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.normal-strongly-connected-implies-ultraconnected» (X := X) : TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8404 : ¬(NormalSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic10 (NormalSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.UltraconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8411 fact3651 fact3659
+  exact h8404
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3661 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8413 : (CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) → (NormalSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.completely-normal-implies-normal» (X := X) : NormalSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8412 : ¬(CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic5 (CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) (NormalSpace TopologyByExample.UltrafilterCorkTree.Space) h8413 fact3660
+  exact h8412
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3662 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8415 : (PerfectlyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) → (CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : PerfectlyNormalSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.perfectly-normal-implies-completely-normal» (X := X) : CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8414 : ¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic3 (CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) (PerfectlyNormalSpace TopologyByExample.UltrafilterCorkTree.Space) h8415 fact3661
+  exact h8414
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3663 : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := by
+  have h8417 : (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.strongly-connected-implies-connected» (X := X) : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8416 : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := propLogic6 (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8417 fact3651
+  exact h8416
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3664 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8419 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.biconnected-arc-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8418 : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic7 (TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) h8419 fact3656 fact3653
+  exact h8418
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3665 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8421 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (T2Space TopologyByExample.UltrafilterCorkTree.Space) → (LocallyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2 h3
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : T2Space TopologyByExample.UltrafilterCorkTree.Space := h2
+    let : LocallyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h3
+    exact («conditional_rule.biconnected-t2-locally-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8420 : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic136 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (LocallyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) (T2Space TopologyByExample.UltrafilterCorkTree.Space) h8421 fact3656 fact3650 fact3653
+  exact h8420
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3666 : ¬(LocallyPathConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8423 : (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (LocallyPathConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : LocallyPathConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.connected-locally-path-connected-implies-path-connected» (X := X) : TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8422 : ¬(LocallyPathConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic14 (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (LocallyPathConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8423 fact3663 fact3658
+  exact h8422
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3667 : ¬(DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8426 : (DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) → (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.discrete-connected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8425 : ¬(DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) := propLogic48 (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) h8426 fact3663 fact3653
+  exact h8425
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3668 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8427 : (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.biconnected-locally-arc-connected-implies-discrete» (X := X) : DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space)
+  have h8424 : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic0 (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8427 fact3656 fact3667
+  exact h8424
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3669 : ¬(TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8429 : (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.connected-totally-disconnected-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8428 : ¬(TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic0 (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) (TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8429 fact3663 fact3653
+  exact h8428
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3670 : ¬(TotallySeparatedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8431 : (TotallySeparatedSpace TopologyByExample.UltrafilterCorkTree.Space) → (TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : TotallySeparatedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.totally-separated-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8430 : ¬(TotallySeparatedSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic3 (TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (TotallySeparatedSpace TopologyByExample.UltrafilterCorkTree.Space) h8431 fact3669
+  exact h8430
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3671 : ¬(IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8434 : (IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) → (T0Space TopologyByExample.UltrafilterCorkTree.Space) → (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : T0Space TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.indiscrete-t0-implies-subsingleton» (X := X) : Subsingleton TopologyByExample.UltrafilterCorkTree.Space)
+  have h8433 : ¬(IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) := propLogic29 (IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) (Subsingleton TopologyByExample.UltrafilterCorkTree.Space) (T0Space TopologyByExample.UltrafilterCorkTree.Space) h8434 fact3647 fact3653
+  exact h8433
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3672 : ¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8435 : (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) → (ZeroDimensionalSpace TopologyByExample.UltrafilterCorkTree.Space) → (IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : ZeroDimensionalSpace TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.connected-zero-dimensional-implies-indiscrete» (X := X) : IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space)
+  have h8432 : ¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic0 (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) (IndiscreteTopology TopologyByExample.UltrafilterCorkTree.Space) (ZeroDimensionalSpace TopologyByExample.UltrafilterCorkTree.Space) h8435 fact3663 fact3671
+  exact h8432
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3673 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8437 : (TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkTree.Space) → (T1Space TopologyByExample.UltrafilterCorkTree.Space) → (TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1 h2
+    let : TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    let : T1Space TopologyByExample.UltrafilterCorkTree.Space := h2
+    exact («conditional_rule.scattered-t1-implies-totally-disconnected» (X := X) : TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8436 : ¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic10 (TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkTree.Space) (T1Space TopologyByExample.UltrafilterCorkTree.Space) (TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) h8437 fact3646 fact3669
+  exact h8436
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3674 : ¬(TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8440 : (TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.submetrizable-implies-functionally-hausdorff» (X := X) : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8439 : ¬(TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic3 (TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) h8440 fact3654
+  exact h8439
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3675 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8441 : (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.metrizable-implies-submetrizable» (X := X) : TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8438 : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic5 (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologyByExample.SubmetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) h8441 fact3674
+  exact h8438
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3676 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+  have h8443 : (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) → (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := by
+    clear * - 
+    let X : Type _ := TopologyByExample.UltrafilterCorkTree.Space
+    intro h1
+    let : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkTree.Space := h1
+    exact («conditional_rule.completely-metrizable-implies-metrizable» (X := X) : TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space)
+  have h8442 : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) := propLogic5 (TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) (TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space) h8443 fact3675
+  exact h8442
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem fact3677 : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkTree.Space := TopologyByExample.UltrafilterCorkTree.countablyMetacompactSpace
 -- 0000000000000100000000000000: sum(cofinite-naturals, nested-interval)
 set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
@@ -43024,4 +43351,16 @@ set_option maxHeartbeats 0 in
 -- The generated table or proof scales with the selected finite theory and witness inventory.
 theorem existsRow830 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (234946559 : Nat).testBit i.val) :=
   ⟨(ℝ), inferInstance, realises830⟩
+-- 1111010000100000101100000001: ultrafilter-corkscrew-tree
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem witness843 : (T0Space TopologyByExample.UltrafilterCorkTree.Space) ∧ (T1Space TopologyByExample.UltrafilterCorkTree.Space) ∧ (T2Space TopologyByExample.UltrafilterCorkTree.Space) ∧ (T25Space TopologyByExample.UltrafilterCorkTree.Space) ∧ (¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (RegularSpace TopologyByExample.UltrafilterCorkTree.Space) ∧ (¬(CompletelyRegularSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(NormalSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(CompletelyNormalSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(PerfectlyNormalSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (PreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) ∧ (¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(TopologyByExample.ArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(LocallyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(LocallyPathConnectedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) ∧ (¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.Space)) ∧ (TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space) ∧ (TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space) ∧ (¬(TotallyDisconnectedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(TotallySeparatedSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(ZeroDimensionalSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(TopologyByExample.ScatteredSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(DiscreteTopology TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(TopologicalSpace.MetrizableSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.UltrafilterCorkTree.Space)) ∧ (TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkTree.Space) := ⟨fact3647, fact3646, fact3650, fact3649, fact3654, fact3648, fact3655, fact3660, fact3661, fact3662, fact3663, fact3658, fact3664, fact3665, fact3666, fact3668, fact3656, fact3652, fact3651, fact3657, fact3669, fact3670, fact3672, fact3673, fact3667, fact3675, fact3676, fact3677⟩
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem realises843 : Core.studyRow (TopologyByExample.UltrafilterCorkTree.Space) = (fun i ↦ (135070767 : Nat).testBit i.val) :=
+  Core.mk_realises 135070767 (dec_true fact3647) (dec_true fact3646) (dec_true fact3650) (dec_true fact3649) (dec_false fact3654) (dec_true fact3648) (dec_false fact3655) (dec_false fact3660) (dec_false fact3661) (dec_false fact3662) (dec_true fact3663) (dec_false fact3658) (dec_false fact3664) (dec_false fact3665) (dec_false fact3666) (dec_false fact3668) (dec_true fact3656) (dec_false fact3652) (dec_true fact3651) (dec_true fact3657) (dec_false fact3669) (dec_false fact3670) (dec_false fact3672) (dec_false fact3673) (dec_false fact3667) (dec_false fact3675) (dec_false fact3676) (dec_true fact3677)
+set_option maxHeartbeats 0 in
+-- The generated table or proof scales with the selected finite theory and witness inventory.
+theorem existsRow843 : ∃ X : Type, ∃ t : TopologicalSpace X, @Core.studyRow X t = (fun i ↦ (135070767 : Nat).testBit i.val) :=
+  ⟨(TopologyByExample.UltrafilterCorkTree.Space), inferInstance, realises843⟩
 end TopologyByExample.Slices.ConnectednessSeparationCovering.Witnesses.Shard00

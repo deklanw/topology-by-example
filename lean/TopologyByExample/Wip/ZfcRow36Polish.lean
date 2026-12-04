@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Conj5CompactTransversal
+public import TopologyByExample.Theorems.CompactClopenTransversal
 public import TopologyByExample.Wip.Conj5Proof
-public import TopologyByExample.Wip.ZfcRow36Reduction
+public import TopologyByExample.Theorems.CompletelyMetrizableBiconnectedDispersion
 
 /-!
 # The separable completely metrizable profile

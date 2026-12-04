@@ -88,6 +88,7 @@ public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcObstruction
 public import TopologyByExample.Theorems.OpenExtensionArcs
+public import TopologyByExample.Theorems.OpenFibreResolution
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.PSpaces

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ZfcRoyCaps
+public import TopologyByExample.Spaces.RoyLatticeUltrafilterAttachment
 public import TopologyByExample.Slices.ConnectednessSeparationCovering.CandidateCoverage
 
 /-!

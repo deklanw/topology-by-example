@@ -934,3 +934,12 @@
     union theorem for closed cells. The historical notes on p. 292 attribute
     the open-cell theorem to Morton Brown (1961) and the relative version to
     Stallings (1963).
+- id: lipham-2018-bucket-handle
+  kind: reference
+  authors: [David Sumner Lipham]
+  title: Widely-connected sets in the bucket-handle continuum
+  year: 2018
+  journal: Fundamenta Mathematicae
+  volume: 240
+  doi: 10.4064/fm378-3-2017
+  url: https://arxiv.org/abs/1608.00292

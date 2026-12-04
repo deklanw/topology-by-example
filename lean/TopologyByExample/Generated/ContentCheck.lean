@@ -468,6 +468,7 @@ public import TopologyByExample.Spaces.PseudoArcProperties
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.PsiSpace
+public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
@@ -493,6 +494,7 @@ public import TopologyByExample.Spaces.ReverseNatExtensionBernstein
 public import TopologyByExample.Spaces.ReverseNatExtensionCantor
 public import TopologyByExample.Spaces.ReverseNatExtensionOmegaOne
 public import TopologyByExample.Spaces.RoyLattice
+public import TopologyByExample.Spaces.RoyLatticeUltrafilterAttachment
 public import TopologyByExample.Spaces.RudinArcSpace
 public import TopologyByExample.Spaces.RudinBernsteinSpace
 public import TopologyByExample.Spaces.RudinCardinalCases
@@ -582,6 +584,20 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffCorkscrewBernsteinSpace
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UltrafilterAttachment
+public import TopologyByExample.Spaces.UltrafilterAttachmentExamples
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTree
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeConnected
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeCover
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeDowkerFibres
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeExample
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeIrregularDowkerFibres
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeResolutions
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSeparation
+public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeTrace
+public import TopologyByExample.Spaces.UltrafilterRoyTree
+public import TopologyByExample.Spaces.UltrafilterVectors
+public import TopologyByExample.Spaces.UltrafilterVectorsDowkerFibres
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.UniversalDendrite
@@ -707,6 +723,7 @@ public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactBiconnectedObstructions
 public import TopologyByExample.Theorems.CompactCharacter
+public import TopologyByExample.Theorems.CompactClopenTransversal
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.CompactLimits
@@ -723,6 +740,7 @@ public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompleteArcSpace
 public import TopologyByExample.Theorems.CompleteBernsteinSpace
 public import TopologyByExample.Theorems.CompleteLocallyConnected
+public import TopologyByExample.Theorems.CompletelyMetrizableBiconnectedDispersion
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompletelyNormalConnectedScattered
 public import TopologyByExample.Theorems.Composants
@@ -1021,6 +1039,7 @@ public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenExtensionArcObstruction
 public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenFamilyMetacompact
+public import TopologyByExample.Theorems.OpenFibreResolution
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenNatExtension
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
@@ -1146,6 +1165,7 @@ public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.RoyLatticeAttachmentLocus
 public import TopologyByExample.Theorems.ScaleCardinality
 public import TopologyByExample.Theorems.ScaleCodes
 public import TopologyByExample.Theorems.ScaleFinitePowerImages
@@ -1281,6 +1301,7 @@ public import TopologyByExample.Theorems.TwoPiecePunctures
 public import TopologyByExample.Theorems.UltraconnectedArcProduct
 public import TopologyByExample.Theorems.UltraconnectedBiconnected
 public import TopologyByExample.Theorems.UltraconnectedDispersion
+public import TopologyByExample.Theorems.UltrafilterAttachmentTransfers
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
@@ -3265,6 +3286,28 @@ noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Sp
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrewBernsteinSpace := inferInstance
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
+-- ultrafilter-attachment-naturals-power
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.power := inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPower := inferInstance
+-- ultrafilter-attachment-punctured-fan-point
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.fanPoint := inferInstance
+-- ultrafilter-attachment-roy-lattice-naturals-power
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.royPower := inferInstance
+-- ultrafilter-attachment-roy-lattice-point
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCap.royPoint := inferInstance
+-- ultrafilter-corkscrew-tree
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkTree.Space := inferInstance
+-- ultrafilter-corkscrew-tree-dowker-fibres
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkTree.RudinResolution := inferInstance
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution := inferInstance
+-- ultrafilter-roy-tree
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterRoyTree.Space := inferInstance
+-- ultrafilter-vector-space
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterVectors.Space := inferInstance
+-- ultrafilter-vectors-dowker-fibres
+noncomputable example : TopologicalSpace TopologyByExample.UltrafilterVectors.RudinResolution := inferInstance
 -- uniform-corkscrew-cone
 noncomputable example : TopologicalSpace TopologyByExample.UniformConeCorkscrew.Space := inferInstance
 -- unit-interval
@@ -6254,6 +6297,9 @@ assert_standard_axioms TopologyByExample.RudinDowker.collectionwiseNormal_not_fu
 -- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
 noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
+-- compact-countable-clopen-transversal: A compact countable set meeting every nonempty clopen set
+noncomputable example := @TopologyByExample.eq_univ_of_compact_countable_hits_clopen
+assert_standard_axioms TopologyByExample.eq_univ_of_compact_countable_hits_clopen
 -- compact-countable-implies-sequentially-compact: Countable compact spaces are sequentially compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [Countable X] :
     SeqCompactSpace X :=
@@ -6560,6 +6606,9 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
 -- countable-linear-cover-continuumwise-dense: Countable linear covers give continuumwise-dense sets
 noncomputable example := @TopologyByExample.CountableLinearCover.exists_countable_meets_subcontinua
 assert_standard_axioms TopologyByExample.CountableLinearCover.exists_countable_meets_subcontinua
+-- countable-overlap-closed-totally-disconnected-cover: A countable overlap in a closed cover by two totally disconnected sets is noncompact
+noncomputable example := @TopologyByExample.not_isCompact_inter_closed_totallyDisconnected_cover
+assert_standard_axioms TopologyByExample.not_isCompact_inter_closed_totallyDisconnected_cover
 -- countable-path-images-obstruct-arcs: Countable path images obstruct arcs in nondiscrete spaces
 noncomputable example := @TopologyByExample.not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
 assert_standard_axioms TopologyByExample.not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
@@ -19919,6 +19968,195 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Tycho
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace
+-- ultrafilter-attachment-naturals-power: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.power :=
+    TopologyByExample.UltrafilterCap.power_biconnected
+-- ultrafilter-attachment-naturals-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.power) :=
+    TopologyByExample.UltrafilterCap.power_not_countablyMetacompact
+-- ultrafilter-attachment-naturals-power: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.UltrafilterCap.power :=
+    TopologyByExample.UltrafilterCap.preirreducibleSpace_univ
+-- ultrafilter-attachment-naturals-power: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.power :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_countablyMetacompact_power_summand
+-- ultrafilter-attachment-punctured-fan-naturals-power: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-naturals-power: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+-- ultrafilter-attachment-punctured-fan-naturals-power: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-naturals-power: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.fanPower) :=
+    TopologyByExample.UltrafilterCap.not_t2
+-- ultrafilter-attachment-punctured-fan-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-point: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.fanPoint :=
+    TopologyByExample.UltrafilterCap.countablyMetacompact_fan
+-- ultrafilter-attachment-punctured-fan-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-punctured-fan-point: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_stronglyConnected_fan
+-- ultrafilter-attachment-punctured-fan-point: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- ultrafilter-attachment-punctured-fan-point: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.fanPoint) :=
+    TopologyByExample.UltrafilterCap.not_t2
+-- ultrafilter-attachment-roy-lattice-naturals-power: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.royPower :=
+    inferInstance
+-- ultrafilter-attachment-roy-lattice-naturals-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.royPower) :=
+    TopologyByExample.UltrafilterCap.not_countablyMetacompact_power_summand
+-- ultrafilter-attachment-roy-lattice-naturals-power: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.royPower) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-roy-lattice-naturals-power: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCap.royPower) :=
+    TopologyByExample.UltrafilterCap.not_locallyConnected_roy
+-- ultrafilter-attachment-roy-lattice-naturals-power: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.royPower :=
+    inferInstance
+-- ultrafilter-attachment-roy-lattice-naturals-power: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.royPower :=
+    inferInstance
+-- ultrafilter-attachment-roy-lattice-naturals-power: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.royPower) :=
+    TopologyByExample.UltrafilterCap.not_t2
+-- ultrafilter-attachment-roy-lattice-point: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCap.royPoint :=
+    inferInstance
+-- ultrafilter-attachment-roy-lattice-point: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCap.royPoint :=
+    TopologyByExample.UltrafilterCap.countablyMetacompact_roy
+-- ultrafilter-attachment-roy-lattice-point: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCap.royPoint) :=
+    TopologyByExample.UltrafilterCap.not_hasDispersionPoint
+-- ultrafilter-attachment-roy-lattice-point: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.UltrafilterCap.royPoint) :=
+    TopologyByExample.UltrafilterCap.not_locallyConnected_roy
+-- ultrafilter-attachment-roy-lattice-point: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCap.royPoint :=
+    inferInstance
+-- ultrafilter-attachment-roy-lattice-point: t1 = true
+example : T1Space TopologyByExample.UltrafilterCap.royPoint :=
+    inferInstance
+-- ultrafilter-attachment-roy-lattice-point: t2 = false
+example : ¬(T2Space TopologyByExample.UltrafilterCap.royPoint) :=
+    TopologyByExample.UltrafilterCap.not_t2
+-- ultrafilter-corkscrew-tree: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.Space :=
+    inferInstance
+-- ultrafilter-corkscrew-tree: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkTree.Space :=
+    TopologyByExample.UltrafilterCorkTree.countablyMetacompactSpace
+-- ultrafilter-corkscrew-tree: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.Space) :=
+    TopologyByExample.UltrafilterCorkTree.not_hasDispersionPoint
+-- ultrafilter-corkscrew-tree: regular = true
+example : RegularSpace TopologyByExample.UltrafilterCorkTree.Space :=
+    inferInstance
+-- ultrafilter-corkscrew-tree: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.Space :=
+    inferInstance
+-- ultrafilter-corkscrew-tree: t1 = true
+example : T1Space TopologyByExample.UltrafilterCorkTree.Space :=
+    inferInstance
+-- ultrafilter-corkscrew-tree-dowker-fibres: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.RudinResolution :=
+    TopologyByExample.UltrafilterCorkTree.RudinResolution.biconnectedSpace
+-- ultrafilter-corkscrew-tree-dowker-fibres: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkTree.RudinResolution) :=
+    TopologyByExample.UltrafilterCorkTree.RudinResolution.not_countablyMetacompactSpace
+-- ultrafilter-corkscrew-tree-dowker-fibres: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.RudinResolution) :=
+    TopologyByExample.UltrafilterCorkTree.RudinResolution.not_hasDispersionPoint
+-- ultrafilter-corkscrew-tree-dowker-fibres: regular = true
+example : RegularSpace TopologyByExample.UltrafilterCorkTree.RudinResolution :=
+    TopologyByExample.UltrafilterCorkTree.RudinResolution.regularSpace
+-- ultrafilter-corkscrew-tree-dowker-fibres: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.RudinResolution :=
+    TopologyByExample.UltrafilterCorkTree.RudinResolution.stronglyConnectedSpace
+-- ultrafilter-corkscrew-tree-dowker-fibres: t2 = true
+example : T2Space TopologyByExample.UltrafilterCorkTree.RudinResolution :=
+    inferInstance
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution :=
+    TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution.biconnectedSpace
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution) :=
+    TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution.not_countablyMetacompactSpace
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution) :=
+    TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution.not_hasDispersionPoint
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres: regular = false
+example : ¬(RegularSpace TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution) :=
+    TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution.not_regularSpace
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution :=
+    TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution.stronglyConnectedSpace
+-- ultrafilter-corkscrew-tree-irregular-dowker-fibres: urysohn = true
+example : T25Space TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution :=
+    TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution.t25Space
+-- ultrafilter-roy-tree: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterRoyTree.Space :=
+    inferInstance
+-- ultrafilter-roy-tree: countable = true
+example : Countable TopologyByExample.UltrafilterRoyTree.Space :=
+    inferInstance
+-- ultrafilter-roy-tree: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterRoyTree.Space) :=
+    TopologyByExample.UltrafilterRoyTree.not_hasDispersionPoint
+-- ultrafilter-roy-tree: urysohn = true
+example : T25Space TopologyByExample.UltrafilterRoyTree.Space :=
+    inferInstance
+-- ultrafilter-vector-space: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterVectors.Space :=
+    inferInstance
+-- ultrafilter-vector-space: countable = true
+example : Countable TopologyByExample.UltrafilterVectors.Space :=
+    inferInstance
+-- ultrafilter-vector-space: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterVectors.Space) :=
+    TopologyByExample.UltrafilterVectors.not_hasDispersionPoint
+-- ultrafilter-vector-space: t2 = true
+example : T2Space TopologyByExample.UltrafilterVectors.Space :=
+    inferInstance
+-- ultrafilter-vector-space: urysohn = false
+example : ¬(T25Space TopologyByExample.UltrafilterVectors.Space) :=
+    TopologyByExample.UltrafilterVectors.not_t25Space
+-- ultrafilter-vectors-dowker-fibres: biconnected = true
+example : TopologyByExample.BiconnectedSpace TopologyByExample.UltrafilterVectors.RudinResolution :=
+    TopologyByExample.UltrafilterVectors.RudinResolution.biconnectedSpace
+-- ultrafilter-vectors-dowker-fibres: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.UltrafilterVectors.RudinResolution) :=
+    TopologyByExample.UltrafilterVectors.RudinResolution.not_countablyMetacompactSpace
+-- ultrafilter-vectors-dowker-fibres: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint TopologyByExample.UltrafilterVectors.RudinResolution) :=
+    TopologyByExample.UltrafilterVectors.RudinResolution.not_hasDispersionPoint
+-- ultrafilter-vectors-dowker-fibres: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.UltrafilterVectors.RudinResolution :=
+    TopologyByExample.UltrafilterVectors.RudinResolution.stronglyConnectedSpace
+-- ultrafilter-vectors-dowker-fibres: t2 = true
+example : T2Space TopologyByExample.UltrafilterVectors.RudinResolution :=
+    inferInstance
+-- ultrafilter-vectors-dowker-fibres: urysohn = false
+example : ¬(T25Space TopologyByExample.UltrafilterVectors.RudinResolution) :=
+    TopologyByExample.UltrafilterVectors.RudinResolution.not_t25Space
 -- uniform-corkscrew-cone: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.UniformConeCorkscrew.Space :=
     TopologyByExample.UniformConeCorkscrew.arcConnectedSpace
@@ -23543,6 +23781,72 @@ example : Nonempty (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omeg
 -- Condition nontrivial of tychonoff-plank
 example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
     by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance
+-- Condition nonempty of ultrafilter-attachment-naturals-power
+example : Nonempty TopologyByExample.UltrafilterCap.power :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-naturals-power
+example : Nontrivial TopologyByExample.UltrafilterCap.power :=
+    inferInstance
+-- Condition nonempty of ultrafilter-attachment-punctured-fan-naturals-power
+example : Nonempty TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-punctured-fan-naturals-power
+example : Nontrivial TopologyByExample.UltrafilterCap.fanPower :=
+    inferInstance
+-- Condition nonempty of ultrafilter-attachment-punctured-fan-point
+example : Nonempty TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-punctured-fan-point
+example : Nontrivial TopologyByExample.UltrafilterCap.fanPoint :=
+    inferInstance
+-- Condition nonempty of ultrafilter-attachment-roy-lattice-naturals-power
+example : Nonempty TopologyByExample.UltrafilterCap.royPower :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-roy-lattice-naturals-power
+example : Nontrivial TopologyByExample.UltrafilterCap.royPower :=
+    inferInstance
+-- Condition nonempty of ultrafilter-attachment-roy-lattice-point
+example : Nonempty TopologyByExample.UltrafilterCap.royPoint :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-attachment-roy-lattice-point
+example : Nontrivial TopologyByExample.UltrafilterCap.royPoint :=
+    inferInstance
+-- Condition nonempty of ultrafilter-corkscrew-tree
+example : Nonempty TopologyByExample.UltrafilterCorkTree.Space :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-corkscrew-tree
+example : Nontrivial TopologyByExample.UltrafilterCorkTree.Space :=
+    inferInstance
+-- Condition nonempty of ultrafilter-corkscrew-tree-dowker-fibres
+example : Nonempty TopologyByExample.UltrafilterCorkTree.RudinResolution :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-corkscrew-tree-dowker-fibres
+example : Nontrivial TopologyByExample.UltrafilterCorkTree.RudinResolution :=
+    inferInstance
+-- Condition nonempty of ultrafilter-corkscrew-tree-irregular-dowker-fibres
+example : Nonempty TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-corkscrew-tree-irregular-dowker-fibres
+example : Nontrivial TopologyByExample.UltrafilterCorkTree.IrregularRudinResolution :=
+    inferInstance
+-- Condition nonempty of ultrafilter-roy-tree
+example : Nonempty TopologyByExample.UltrafilterRoyTree.Space :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-roy-tree
+example : Nontrivial TopologyByExample.UltrafilterRoyTree.Space :=
+    inferInstance
+-- Condition nonempty of ultrafilter-vector-space
+example : Nonempty TopologyByExample.UltrafilterVectors.Space :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-vector-space
+example : Nontrivial TopologyByExample.UltrafilterVectors.Space :=
+    inferInstance
+-- Condition nonempty of ultrafilter-vectors-dowker-fibres
+example : Nonempty TopologyByExample.UltrafilterVectors.RudinResolution :=
+    inferInstance
+-- Condition nontrivial of ultrafilter-vectors-dowker-fibres
+example : Nontrivial TopologyByExample.UltrafilterVectors.RudinResolution :=
+    inferInstance
 -- Condition nonempty of uniform-corkscrew-cone
 example : Nonempty TopologyByExample.UniformConeCorkscrew.Space :=
     inferInstance

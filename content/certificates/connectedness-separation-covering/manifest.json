@@ -2,7 +2,7 @@
   "format": "topology-by-example.sparse-study.v1",
   "status": "generated-unchecked",
   "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-  "input_sha256": "7759ab1a4327013145455e430e04480915f8af3ffc11b4dba3ba7c65524a821c",
+  "input_sha256": "d9071258f7bff76e3dbf0bec05d1b7d82d08f9a33c359e9c5ce26ac311356b41",
   "properties": [
     "t0",
     "t1",
@@ -2416,6 +2416,11 @@
       "proof_index": 764
     },
     {
+      "pattern": "1100000000100000100100000000",
+      "recipe": "ultrafilter-attachment-punctured-fan-naturals-power",
+      "proof_index": 833
+    },
+    {
       "pattern": "1100000000100000110100000000",
       "recipe": "wedge(knaster-rudin-bouquet, wedge(opc-rationals, refined-erdos-infinity))",
       "proof_index": 456
@@ -2494,6 +2499,31 @@
       "pattern": "1111010000100100001100000000",
       "recipe": "hewitt-tpd-rudin-bernstein",
       "proof_index": 625
+    },
+    {
+      "pattern": "1100000000100000101100000000",
+      "recipe": "ultrafilter-attachment-roy-lattice-naturals-power",
+      "proof_index": 835
+    },
+    {
+      "pattern": "1110000000100000101100000000",
+      "recipe": "ultrafilter-vectors-dowker-fibres",
+      "proof_index": 838
+    },
+    {
+      "pattern": "1111000000100000101100000000",
+      "recipe": "ultrafilter-corkscrew-tree-irregular-dowker-fibres",
+      "proof_index": 840
+    },
+    {
+      "pattern": "1111010000100000101100000000",
+      "recipe": "ultrafilter-corkscrew-tree-dowker-fibres",
+      "proof_index": 842
+    },
+    {
+      "pattern": "1100000000100100101100000000",
+      "recipe": "ultrafilter-attachment-naturals-power",
+      "proof_index": 837
     },
     {
       "pattern": "1100000000100000111100000000",
@@ -4531,6 +4561,11 @@
       "proof_index": 785
     },
     {
+      "pattern": "1100000000100000100100000001",
+      "recipe": "ultrafilter-attachment-punctured-fan-point",
+      "proof_index": 834
+    },
+    {
       "pattern": "1100000000100000110100000001",
       "recipe": "wedge(opc-rationals, refined-erdos-infinity)",
       "proof_index": 457
@@ -4619,6 +4654,26 @@
       "pattern": "1111010000100100001100000001",
       "recipe": "hewitt-bernstein-tpd",
       "proof_index": 626
+    },
+    {
+      "pattern": "1100000000100000101100000001",
+      "recipe": "ultrafilter-attachment-roy-lattice-point",
+      "proof_index": 836
+    },
+    {
+      "pattern": "1110000000100000101100000001",
+      "recipe": "ultrafilter-vector-space",
+      "proof_index": 839
+    },
+    {
+      "pattern": "1111000000100000101100000001",
+      "recipe": "ultrafilter-roy-tree",
+      "proof_index": 841
+    },
+    {
+      "pattern": "1111010000100000101100000001",
+      "recipe": "ultrafilter-corkscrew-tree",
+      "proof_index": 843
     },
     {
       "pattern": "1100000000100100101100000001",
@@ -5137,8 +5192,8 @@
     }
   ],
   "candidate_count": 934,
-  "witness_count": 833,
-  "unresolved_candidate_count": 101,
+  "witness_count": 844,
+  "unresolved_candidate_count": 90,
   "lean": {
     "module": "TopologyByExample.Slices.ConnectednessSeparationCovering.StudyClassification",
     "correctness": "TopologyByExample.Slices.ConnectednessSeparationCovering.Classification.classify_correct",
@@ -5154,25 +5209,25 @@
   },
   "source_sha256": {
     "CandidateCoverage.lean": "8afdb0eaf9cbb3216ed14616a3f650c6c96cea1ec8c105b0ef232ebaed4d835f",
-    "WitnessCore.lean": "949ab3bd7e3f9147d7c46868ae1c1af6f471111a8f5286aa304584df84712058",
-    "WitnessShard00.lean": "f309a76384b86d84a9a21dd7f9f55f7dbb798905524bc5f748a5f004f43c4c4d",
-    "WitnessShard01.lean": "f382400b2349fa3889bbf53f272798d3000008669da5a4185fb3b67a9e9f6c98",
-    "WitnessShard02.lean": "b83e295919c54cbcd105a14d89cf889f4427f46aa3601e4a6f7740b6eeb83f04",
-    "WitnessShard03.lean": "45e9e5442ccf3925998d89aa2b8d89019e868292accdf5d23a50df320d6a4da5",
-    "WitnessShard04.lean": "37f730f9e41b3e0e852dafc9a6cc7843f6f7c1de23a01d8a47d69979165e44bf",
-    "WitnessShard05.lean": "c9e693db79c79ca839f268d1ede9f84592c9ae3e008b05a9561b8d65d846ffc6",
-    "WitnessShard06.lean": "1e7f6f258356b283231027e0dd9cc88671a08b4375e55d2300ce09172fa4f7f0",
-    "WitnessShard07.lean": "1dc672703f8457708fa73f9450411994e17144e17ee45af3f0ac310a065f393c",
-    "WitnessShard08.lean": "67d10167ce0f0b63e84a0587b5785504e85446bc01a9988402ed7484f2324cf3",
-    "WitnessShard09.lean": "459b9b762e16a0eb7add7f995a5097bcf020535482a0315f3e22a88e7e49d4a8",
-    "WitnessShard10.lean": "ce9b6abf83b81bbe87930938130cd5d81f8cd55886bb096e627ca0885edee9c8",
-    "WitnessShard11.lean": "de55fe6c85a411e3751dbd8c1dae658e56758b6de99cb404d04e484c916f0565",
-    "WitnessShard12.lean": "c314ee3b669e22e5332b4a8ff27b043caeca0140d8565f64998379276f410eaa",
-    "WitnessShard13.lean": "7aa0def2295384b5703392a51fca39730b2f4d7558192749669b44d099c517d8",
-    "WitnessShard14.lean": "c1f38cc1789137ee5ccd95020dcc4baa89bd737a5cdea138605fabe52becdb98",
-    "WitnessShard15.lean": "4505bfe6140fea8bb1ab61426722115b7ab73774d2fc57b51b48926989000407",
-    "AllWitnessRows.lean": "014d2fd3cb3d634affe722be8c15adbbc70d2f740eaf5562339cb3db176238f8",
-    "StudyClassification.lean": "5a1c53bcfb11e43cf48f5d1a1da22f15f60ac1796b7098c1afceac38d32062a7"
+    "WitnessCore.lean": "2ad498c0ade7216b0612e072f29ccfd9685eaac3f67f39f465ce7d98bf720ac5",
+    "WitnessShard00.lean": "c6a349c8f809fe9da619d579eb97c72792be066f6aa305b3275c7bd1b1067bb9",
+    "WitnessShard01.lean": "687e529da62b4bf7e1b8a74815bbc60963611754d972b06a8aafb0707226ebb7",
+    "WitnessShard02.lean": "7e319cc78c9005d01937006ab5cf1e03772ddb407815d56553d62e556b80523e",
+    "WitnessShard03.lean": "76e7329f327823f20d676a675041debb1a709559ad8c54671ecf54c9a4d38869",
+    "WitnessShard04.lean": "e9b035f86f801ec846682adb1d574fd14e90738bd36ee005c91f5bc4d1e57384",
+    "WitnessShard05.lean": "375129397d2217d2ef21fbc7eabe17293173f91ee83596550e7ae6763d95953e",
+    "WitnessShard06.lean": "05938faebb6f0dac6a73b5d134cd7fb2d740f01f75943b27e4334b79cb054924",
+    "WitnessShard07.lean": "66286259bd88d56f407ec8661d81a75125c3757e504f288c8290234917fa2068",
+    "WitnessShard08.lean": "5199b3de8b06bd85c9c8018d891e57f910d37b316c781ef113ca7d121776f56d",
+    "WitnessShard09.lean": "8c1233b7471649ea0d69823474b2d7c8a849fafad1dd122a726a74d305b67063",
+    "WitnessShard10.lean": "c2fcc0c6df5242b9cd3eeb49f7f86fcc4d8aac7caa0e1853a3fdd6a7592eb89a",
+    "WitnessShard11.lean": "dd5b757b8740a701448502187d387483b934ead411ea4cb0e2affe0f142e1b5a",
+    "WitnessShard12.lean": "ec1d3bfed4fce41afd1f7728a8f852f8bccb35cde8c571fc876cd386be261e19",
+    "WitnessShard13.lean": "93d09de059dd43bc2b62aa812b6a4afbad5ccc633b393965c0634f409fc4c3d0",
+    "WitnessShard14.lean": "9d75e20663f4671ed78b8aa4ca7edcde5e493d6f1eb550fe8eb54ac8fa520dd4",
+    "WitnessShard15.lean": "1ff8637eb314fb628a513c1310638c18836312688f1ae27d721740255c61974a",
+    "AllWitnessRows.lean": "72cd27c8e62d14e36078defc0b06f4cf02d0b06694ad08bb1b74a89dc95b61b0",
+    "StudyClassification.lean": "95c0997ec97a325155aa92ffd619e40257974ddf8b9bb7c1b9b6ea023757711a"
   },
   "import_plan": {
     "format": 1,
@@ -5735,7 +5790,7 @@
       "WitnessCore.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6c710cd24d6ac8bcae407189a344665645ff01b251ab18b5cf22c5d4cb5fef8f",
+        "body_sha256": "a5ac6eec613202eba7bab11c4a83b8da9a7e1a1587614ac6151372b7c1d3fb03",
         "imports": [
           {
             "kind": "public import",
@@ -6131,6 +6186,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -6362,7 +6421,7 @@
       "WitnessShard00.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d80515e817fe63266263251f6810c925291af0bd4f23f2cd13cfe2a28f45b8d6",
+        "body_sha256": "f06bb8d247c4a3f0e0af8e7348a5b37610f48d464b6ac7164151b30235207bef",
         "imports": [
           {
             "kind": "public import",
@@ -6774,6 +6833,22 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTree"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeConnected"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeCover"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeExample"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
@@ -6990,6 +7065,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -7145,7 +7224,7 @@
       "WitnessShard01.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "91e1f68dabfcec75e9e93a7bb056534ee27f87e1b1ba2d04ab6ffbf90e197c9a",
+        "body_sha256": "aeb28d6e10cd52e36505dfc0726477043787b02064467036a1bf17626692ebf3",
         "imports": [
           {
             "kind": "public import",
@@ -7501,6 +7580,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterVectors"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.UniformCorkscrewCone"
           },
           {
@@ -7705,6 +7788,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -7864,7 +7951,7 @@
       "WitnessShard02.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "414c97834a9a5ba580af5dd723fd563e30e2197b98bf35bf7f4e18df42250dce",
+        "body_sha256": "06dabdacb177fc2e701e8003aab00f7c9fe6646a83796ab15484dada954d183e",
         "imports": [
           {
             "kind": "public import",
@@ -8432,6 +8519,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -8599,7 +8690,7 @@
       "WitnessShard03.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d56be294ae7f0a200a806b878da0a60b18daa57bbd36f9f3c4810f53c45b91a7",
+        "body_sha256": "aabb812c55db0812f0a95677d96c3920ff1f4ff1b12192487fbfc5a885895d4f",
         "imports": [
           {
             "kind": "public import",
@@ -9147,6 +9238,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -9310,7 +9405,7 @@
       "WitnessShard04.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "3a03bb7f5055aefc6f25c2349f105b6d09575b439150477fa233868d13c7c182",
+        "body_sha256": "569d2556905ea1fe31141ab90260047edc7bdcf40ec5d170f582829276497c40",
         "imports": [
           {
             "kind": "public import",
@@ -9602,6 +9697,22 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeIrregularDowkerFibres"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeResolutions"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterVectorsDowkerFibres"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.UniformCorkscrewCone"
           },
           {
@@ -9790,6 +9901,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -9945,7 +10060,7 @@
       "WitnessShard05.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "77ee3c204cc08f1b5f4b14f7c076965c23342fc70c8861499e275ea73b74cf91",
+        "body_sha256": "ce6ca946d06d444fb1a09d0947014d5709b8435ba4c01bf91e750568eb598c3a",
         "imports": [
           {
             "kind": "public import",
@@ -10481,6 +10596,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -10648,7 +10767,7 @@
       "WitnessShard06.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "5700d3fd1e9d355849c4f129094691306efede0bd4e78c0ea84329f630c74b64",
+        "body_sha256": "280f25cb1e4af0a18b3b81f76f6212632f4c800d2837d233ec05e1869cefa9e5",
         "imports": [
           {
             "kind": "public import",
@@ -10932,6 +11051,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterRoyTree"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.UniformCorkscrewCone"
           },
           {
@@ -11144,6 +11267,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -11275,7 +11402,7 @@
       "WitnessShard07.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "4a3609b02949152a7e966f5180159cc3b9a85fd3bf612f855261fcf0374c8ae0",
+        "body_sha256": "49e60ab57d47947a8fc87359add9968cbbcd35190dd9a598bd79d8555b2c1905",
         "imports": [
           {
             "kind": "public import",
@@ -11555,6 +11682,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.RoyLatticeUltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinArcSpace"
           },
           {
@@ -11568,6 +11699,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.SimpleProducts"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachmentExamples"
           },
           {
             "kind": "public import",
@@ -11775,6 +11914,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -11907,6 +12050,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.UltrafilterAttachmentTransfers"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
@@ -11934,7 +12081,7 @@
       "WitnessShard08.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d6cfc224101293832e3b6fe795f1233290106fef35be007515844a11c74bec82",
+        "body_sha256": "2909cc8c28442d50aa0ac4a5787fee9fd45d4307b977d1a53b0468c527e92550",
         "imports": [
           {
             "kind": "public import",
@@ -12258,6 +12405,14 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeDowkerFibres"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterCorkscrewTreeResolutions"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.AlexandrovSpaces"
           },
           {
@@ -12482,6 +12637,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -12649,7 +12808,7 @@
       "WitnessShard09.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "6ac615a67659d40f85939997c1dbc68850c89f21040f22372a76e456debdc728",
+        "body_sha256": "38212ed86ff591a21d684d51761e15f379dba3c61bf6c40fefee413fd566b7d4",
         "imports": [
           {
             "kind": "public import",
@@ -13213,6 +13372,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -13380,7 +13543,7 @@
       "WitnessShard10.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "e957a3ed1c785226de5dbec92ea6571c02b95b05caba68e1a29dc90abcf9798c",
+        "body_sha256": "f7a948d4ee7b73eb84c6194b171fdff97264439b8773202e3c6ede800537ecb7",
         "imports": [
           {
             "kind": "public import",
@@ -14036,6 +14199,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -14191,7 +14358,7 @@
       "WitnessShard11.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "b34d49b92847f58192c38ef40788fa617d70c9009b3fd4d53f9559fed13e4e15",
+        "body_sha256": "dd4b1b11d9310ac44f7fe473f10782e5c79faf1b21cb4f39728dc4151bf07090",
         "imports": [
           {
             "kind": "public import",
@@ -14735,6 +14902,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -14890,7 +15061,7 @@
       "WitnessShard12.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "68f1a9b68f677eb861699519d25ff0a2d553004de9ddae5702d77ada846b2e23",
+        "body_sha256": "fd90396e964b79735999dccd317b947ec070e63cf31b32f810e36ff8d32094a9",
         "imports": [
           {
             "kind": "public import",
@@ -15154,6 +15325,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.RadialPlane"
           },
           {
@@ -15223,6 +15398,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasPlank"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachmentExamples"
           },
           {
             "kind": "public import",
@@ -15454,6 +15637,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -15598,6 +15785,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.UltrafilterAttachmentTransfers"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
@@ -15625,7 +15816,7 @@
       "WitnessShard13.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "58094e11261cfd44cb40edfd3c034242fd88801a32a577a8c7c9a1d06e44b363",
+        "body_sha256": "0f2b490c1f13ecd9a7e007e5c1ca9e983bea0fa64a95710e4cce4dba20c806b7",
         "imports": [
           {
             "kind": "public import",
@@ -16205,6 +16396,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -16364,7 +16559,7 @@
       "WitnessShard14.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "d4a3ae411125832e6664b24c788bab5047590bfa2d698655537e7245f81378ca",
+        "body_sha256": "efb64f109e1a5258ff854f398872c4bc3eecb6204cf03f93f54c56bb482046f6",
         "imports": [
           {
             "kind": "public import",
@@ -16596,6 +16791,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.Rationals"
           },
           {
@@ -16661,6 +16860,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachmentExamples"
           },
           {
             "kind": "public import",
@@ -16872,6 +17079,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -17000,6 +17211,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.UltrafilterAttachmentTransfers"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
@@ -17027,7 +17242,7 @@
       "WitnessShard15.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "1985026f20be84dbdf314f91eb2a2aa8cf53e65991af37a44250a338b3252dc6",
+        "body_sha256": "48bd6625f797fb8305419466006ce7f19c31fc1f1c626cdfcbef3e4dfa00bfce",
         "imports": [
           {
             "kind": "public import",
@@ -17303,6 +17518,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Spaces.RoyLatticeUltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Spaces.RudinArcSpace"
           },
           {
@@ -17328,6 +17547,14 @@
           {
             "kind": "public import",
             "module": "TopologyByExample.Spaces.ThomasCorkscrew"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachment"
+          },
+          {
+            "kind": "public import",
+            "module": "TopologyByExample.Spaces.UltrafilterAttachmentExamples"
           },
           {
             "kind": "public import",
@@ -17539,6 +17766,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.OpenFibreResolution"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.OpenNatExtension"
           },
           {
@@ -17659,6 +17890,10 @@
           },
           {
             "kind": "public import",
+            "module": "TopologyByExample.Theorems.UltrafilterAttachmentTransfers"
+          },
+          {
+            "kind": "public import",
             "module": "TopologyByExample.Theorems.UniformCone"
           },
           {
@@ -17682,7 +17917,7 @@
       "AllWitnessRows.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "684faaa9832dbd88ad66c1a614df1108a9e464dfc05e8777ac3c61d31878a0c1",
+        "body_sha256": "e2fdd5b307a60eb05ba574338f439750e711929f93e7555a7a6de2ad2d3a670a",
         "imports": [
           {
             "kind": "public import",
@@ -17769,7 +18004,7 @@
       "StudyClassification.lean": {
         "format": 1,
         "module_prefix": "TopologyByExample.Slices.ConnectednessSeparationCovering",
-        "body_sha256": "773fcafb788d848fcff070af744a1767bae826bade45c721d7a8fd8c0e7ae4ec",
+        "body_sha256": "9d43f6b26471d586a80eb8e23faf2bfc88a7f23e09893cb946093017e690836c",
         "imports": [
           {
             "kind": "public import",

@@ -4,8 +4,8 @@ Sixteen profiles have witnesses, two are impossible, and one remains open. Five 
 sixteen witnesses and the two exclusions were already present in the study at
 `7e8f5996`. The eleven additional witnesses exhaust eleven of the twelve candidate
 profiles that had no witness under any of the assumptions in that checkpoint.
-The ZFC witness count including these proofs is 844 of 934. The published
-manifest at the checkpoint records 833. The two exclusions had already been removed
+The [canonical manifest](../../content/certificates/connectedness-separation-covering/manifest.json)
+now records 844 ZFC witnesses among 934 candidates. The two exclusions had already been removed
 from the 934 candidates, so adding the witnesses leaves the denominator at 934.
 
 [One Lean module](../../lean/TopologyByExample/Wip/ZfcStudyAudit.lean) brings the full
@@ -35,7 +35,7 @@ from left to right, beginning with T₀. The source of each proof is linked.
 | 20 | `1111000000100000111100000000` | Witness | Corkscrew dispersion tree with irregular lattice and Rudin summands | [existingRow20](../../lean/TopologyByExample/Wip/ZfcUpstreamProfiles.lean) |
 | 23 | `1111010000100000101100000000` | Witness | Ultrafilter corkscrew tree with Dowker fibres | [row23](../../lean/TopologyByExample/Wip/ZfcTreeProfiles.lean) |
 | 24 | `1111010000100000101100000001` | Witness | Ultrafilter corkscrew tree | [row24](../../lean/TopologyByExample/Wip/ZfcTreeProfiles.lean) |
-| 36 | `1111111111100000100100000111` | Open | Completely metrizable biconnected space without a dispersion point | [exists_row36_iff](../../lean/TopologyByExample/Wip/ZfcRow36Reduction.lean) |
+| 36 | `1111111111100000100100000111` | Open | Completely metrizable biconnected space without a dispersion point | [exists_row36_iff](../../lean/TopologyByExample/Theorems/CompletelyMetrizableBiconnectedDispersion.lean) |
 
 ## What the last two cases establish
 
@@ -45,13 +45,13 @@ sets recursively along the tree. Each continuous real function is constant.
 Two distinct poles therefore prevent functional Hausdorff separation, hence
 complete regularity. This supplies a counterexample to the proposed implication.
 
-For row 36 the [two-way reduction](../../lean/TopologyByExample/Wip/ZfcRow36Reduction.lean)
+For row 36 the [two-way reduction](../../lean/TopologyByExample/Theorems/CompletelyMetrizableBiconnectedDispersion.lean)
 identifies the exact profile with the existence of a nontrivial completely
 metrizable biconnected space without a dispersion point. The equivalence holds
 without separability. Lipham explicitly asks the separable version in
 [§7, Question 1](https://arxiv.org/pdf/1608.00292#page=13).
 
-The [compact intersection theorem](../../lean/TopologyByExample/Wip/Conj5CompactTransversal.lean)
+The [compact intersection theorem](../../lean/TopologyByExample/Theorems/CompactClopenTransversal.lean)
 narrows the Polish case. In a second countable normal Hausdorff totally
 disconnected space, a compact countable set meeting every nonempty clopen
 set is the whole space. Consequently, if two closed totally disconnected sets
@@ -106,7 +106,8 @@ At commit `29875683`, Claude Fable 5.2 and Gemini 4 Neon separately reviewed
 797 declarations in 46 Lean files. Each reviewer recorded a proof step or
 definition for every declaration and marked all 797 as passing. The
 [review table](zfc-19-proof-reviews.tsv) gives the source file, line, and both
-reviewers’ comments. It covers every declaration in the 29 new files (302),
+reviewers’ comments. Its paths and line numbers refer to commit `29875683`,
+before promotion of the reviewed modules. It covers every declaration in the 29 new files (302),
 plus 495 declarations from the original witness constructions, the Polish
 dichotomy, the five existing witness certificates and supporting logic.
 Imported results outside this inventory were used at their stated interfaces.
@@ -131,10 +132,19 @@ lake build --wfail TopologyByExample.Wip.ZfcStudyAudit
 lake lint -- --no-build TopologyByExample.Wip.ZfcStudyAudit
 ```
 
-The eleven [staged space dossiers](../../staging/spaces/) give the constructions and their
-direct property proofs. The content generator reproduced all 308 signs, and all 63 generated direct
-property declarations compiled.
-The additions are a local research checkpoint, separate from the published study manifest.
+The eleven [canonical space dossiers](../../content/spaces/) give the constructions
+and the direct property proofs. The content generator reproduced all 308 signs,
+and all 63 generated direct property declarations compiled. The study includes
+a [problem page](../../content/problems/completely-metrizable-biconnected-dispersion-point.md)
+for the remaining candidate.
+
+The regenerated certificate has input SHA-256
+`d9071258f7bff76e3dbf0bec05d1b7d82d08f9a33c359e9c5ce26ac311356b41`.
+The 833 earlier profiles retain their witness expressions and proof indices.
+A clean library build with warnings treated as errors, the nineteen-profile
+audit build and the full Lean lint passed on the promoted sources. All 1,363
+tests passed, including certificate regeneration, the strict and draft site
+builds, and the browser check of the remaining candidate's problem link.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

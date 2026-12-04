@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Wip.ZfcRow36Polish
 public import TopologyByExample.Wip.ZfcCapProfiles
-public import TopologyByExample.Wip.ZfcRow36Reduction
+public import TopologyByExample.Theorems.CompletelyMetrizableBiconnectedDispersion
 public import TopologyByExample.Wip.ZfcTreeProfiles
 public import TopologyByExample.Wip.ZfcUltrafilterRow
 public import TopologyByExample.Wip.ZfcUpstreamProfiles

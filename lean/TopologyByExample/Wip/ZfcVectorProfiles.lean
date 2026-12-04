@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ZfcDispersionRudin
+public import TopologyByExample.Spaces.UltrafilterVectorsDowkerFibres
 public import TopologyByExample.Slices.ConnectednessSeparationCovering.CandidateCoverage
 
 /-!

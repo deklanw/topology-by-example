@@ -1901,3 +1901,14 @@ non-countably-metacompact dispersion-free biconnected spaces under $\diamondsuit
 and `Spaces/MillerDiamondCompactAttachment` build the `K`-modified Miller space and eight
 separable-fibre `MillerAttach` dispersion-free biconnected spaces across the countably
 metacompact separation ladder.
+
+The [ultrafilter attachment](TopologyByExample/Spaces/UltrafilterAttachment.lean) yields five
+biconnected spaces by attaching a free ultrafilter to the punctured Knaster–Kuratowski fan,
+the Roy lattice, or a power of the natural numbers. The
+[finite-vector space](TopologyByExample/Spaces/UltrafilterVectors.lean) is Hausdorff and the
+[Roy tree](TopologyByExample/Spaces/UltrafilterRoyTree.lean) is Urysohn. Both are countable
+and have no dispersion point. The
+[ultrafilter corkscrew tree](TopologyByExample/Spaces/UltrafilterCorkscrewTreeExample.lean)
+is regular, strongly connected, biconnected and countably metacompact, and has no dispersion point.
+[Replacing points by closed fibres](TopologyByExample/Theorems/OpenFibreResolution.lean) in the
+vector space or corkscrew tree supplies three further examples that fail countable metacompactness.

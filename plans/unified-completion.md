@@ -1,5 +1,9 @@
 # Study completion through mechanical automation
 
+**4 December checkpoint.** The [study](../content/slices/connectedness-separation-covering.md)
+now covers 933 of its 934 candidates. The sole remaining candidate is the
+[completely metrizable biconnected dispersion-point problem](../content/problems/completely-metrizable-biconnected-dispersion-point.md).
+
 Revised 2 December 2026 at the owner's request. **Completing the exact 28-property
 study is the top priority.** Build reusable mechanical workflows around that
 objective to reduce repeated agent reasoning, token use and expensive checks.
