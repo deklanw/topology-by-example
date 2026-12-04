@@ -1,0 +1,10 @@
+---
+value: true
+status: lean
+lean: instance
+---
+Suppose a connected subset $C$ contains poles precisely at labels in $s\notin F$. Delete the other poles, giving a subspace $Y$ that still contains every node. The complement of any set of poles is open, since it has open corkscrew traces and contains every negative end. We construct continuous maps $Y\to T$ separating any two distinct points of $C$. Their restrictions to $C$ must be constant because the corkscrew is [scattered](../tychonoff-corkscrew/scattered.md) and T₁, hence totally disconnected.
+
+Assign arbitrary values in $T$ to the root and the surviving poles. Optionally select one corkscrew $(w,n)$ on which the map is to act by the identity in corkscrew coordinates. If its pole survives, assign that pole value $a^+$. On every other corkscrew, give each child the value of its pole if its label belongs to $s$, and the value of its parent otherwise. This defines the values recursively. On the surviving part of each corkscrew the map is constant or the identity. At each node almost all negative ends have the parent’s value: the complement of $s$ belongs to $F$ and a selected corkscrew excludes at most one further label. More explicitly, the inverse image of an open set in $T$ has open trace on each whole corkscrew since deleting its positive end removes a closed singleton. It also satisfies the negative-end condition, so the map is continuous.
+
+Two distinct poles can receive different values, as can the root and a pole. To distinguish a non-root node $x=(w,n,c)$ from a pole or a node of no greater depth, select $(w,n)$ and give every pole and the root value $a^+$. The point $x$ receives $c\ne a^+$. Any other child on that same corkscrew has a different coordinate. The other nodes at that depth or earlier, and all poles, have value $a^+$. Choosing the deeper of two nodes as $x$ covers every case. Thus $C$ is a singleton if nonempty. It follows that any two nondegenerate connected sets have intersecting pole traces in $F$. The tree is [strongly connected](strongly-connected.md), hence connected, and admits no partition into two nondegenerate connected sets. $\blacksquare$
