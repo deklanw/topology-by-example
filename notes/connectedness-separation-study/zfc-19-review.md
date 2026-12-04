@@ -100,6 +100,28 @@ the finite-vector base, identified the closed Rudin summand in row 18, and made
 the height-function witnesses in rows 4 and 5 explicit. Both reviewers checked
 the strengthened Polish dichotomy separately.
 
+## Review of the Lean proof bodies
+
+At commit `29875683`, Claude Fable 5.2 and Gemini 4 Neon separately reviewed
+797 declarations in 46 Lean files. Each reviewer recorded a proof step or
+definition for every declaration and marked all 797 as passing. The
+[review table](zfc-19-proof-reviews.tsv) gives the source file, line, and both
+reviewers’ comments. It covers every declaration in the 29 new files (302),
+plus 495 declarations from the original witness constructions, the Polish
+dichotomy, the five existing witness certificates and supporting logic.
+Imported results outside this inventory were used at their stated interfaces.
+
+For row 8, both reviewers traced the proof that removing the apex leaves a
+totally disconnected subspace, including the relatively clopen sets that
+separate nodes with a common root (`D0312`, `D0313`, `D0368`). Fable also
+checked the empty-base edge case. The resulting one-point space has a dispersion
+point under [the study definition](../../content/properties/has-dispersion-point.md).
+
+Fable sampled the 934 entries of the generated numeric lookup table by hand.
+A separate comparison evaluated the Lean lookup at every index and matched
+all 934 words to the manifest in order. The aggregate Lean target also built
+successfully with warnings treated as errors.
+
 ## Reproducing the check
 
 From the Lean directory, run the following commands.
