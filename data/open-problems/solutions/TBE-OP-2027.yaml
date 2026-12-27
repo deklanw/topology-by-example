@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2027
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LocallyCountableBase.op2027
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  The space has an upper level, whose points carry a code and a sequence of patches
+  (sequences of codes with weights), and a lower level of sequences of codes; codes are
+  functions from the natural numbers to themselves, and each code numbers countably many
+  other codes. The basic sets are clopen and form a sigma-locally countable base, and the
+  space has the cardinality of the continuum. The lower level is a closed set that is not a
+  G-delta set. Under the continuum hypothesis the space has cardinality aleph-one, so the
+  space asked for exists under that hypothesis.
+points: 30

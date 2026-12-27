@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0960
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialClosingOff.op0960_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH every sequential linearly Lindelöf Hausdorff space is Lindelöf. Given an open
+  cover, a closing-off argument of length ω₁ gives a sequentially closed, hence closed, set
+  of at most ℵ₁ points that contains a point outside each countable family of selected
+  members that does not cover the space. The argument is the usual one for first countable
+  spaces, a case due to Arhangel'skii and Buzyakova, with sequential closures in place of
+  closures. This shows that ZFC does not prove the existence of such a space.
+points: 30

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1884
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitCp.op1884
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under CH, two simultaneous refinements yield a compact product with an uncountable
+  discrete diagonal. It embeds in the pointwise function space over a hereditarily Lindelöf
+  domain, which has countable spread.
+points: 30
