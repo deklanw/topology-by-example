@@ -31,7 +31,7 @@ namespace TopologyByExample.OpenProblems.Resolved.Squeeze
 
 /-- A sequence of homeomorphisms that converges to the identity and whose inverses do not converge
 shows that inversion is not continuous. -/
-theorem not_compactOpenHomeoGroup {X : Type*} [TopologicalSpace X] (h : ℕ → X ≃ₜ X)
+public theorem not_compactOpenHomeoGroup {X : Type*} [TopologicalSpace X] (h : ℕ → X ≃ₜ X)
     (hh : ∀ K U : Set X, IsCompact K → IsOpen U → K ⊆ U → ∀ᶠ n in atTop, MapsTo (h n) K U)
     {K U : Set X} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
     (hn : ∀ n, ¬MapsTo (h n).symm K U) : ¬CompactOpenHomeoGroup X := by
