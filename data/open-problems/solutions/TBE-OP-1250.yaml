@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1250
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SuslinAlgebra.op1250
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+notes: >-
+  If there is a Suslin tree, then the regular open algebra of the disjoint union of aleph_1
+  copies of a normal binary Suslin tree has all the listed properties: it is atomless and
+  complete, it has more than aleph_1 elements, it is countably distributive, its antichains
+  have at most aleph_1 members, and every aleph_1-indexed family of aleph_1-indexed covers
+  can be bounded below every nonzero element. The existence of a Suslin tree is consistent
+  with ZFC. The distributive law and the chain condition for the algebra of a Suslin tree
+  are classical; see K. Kunen, Set Theory (2011), Chapter V. The formal statement only asks
+  for these properties, so this example is probably not the analogue of random forcing that
+  the source has in mind. Whether such an algebra can fail to exist is not settled here.
+points: 30
