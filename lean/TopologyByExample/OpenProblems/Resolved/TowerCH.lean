@@ -46,6 +46,36 @@ theorem exists_transfinite {ι β : Type*} [Preorder ι] [WellFoundedLT ι] [Non
     rw [hf a]
     exact (step a fun b _ ↦ f b).choose_spec (h a (fun b ↦ f b.val) fun b ↦ ih b b.property)
 
+/-- Recursion along a well-order for a property `P a f` that depends only on the values of `f` up to
+`a`: if the value at `a` can always be adjusted, then all requirements can be met. -/
+theorem exists_recursion {ι β : Type*} [LinearOrder ι] [WellFoundedLT ι] [Nonempty β]
+    (P : ι → (ι → β) → Prop) (hP : ∀ a f g, (∀ b ≤ a, f b = g b) → P a f → P a g)
+    (h : ∀ a f, (∀ b < a, P b f) → ∃ y, P a (Function.update f a y)) : ∃ f, ∀ a, P a f := by
+  classical
+  let ext (a : ι) (prev : Iio a → β) (y : β) (c : ι) : β := if h : c < a then prev ⟨c, h⟩ else y
+  have hext (a : ι) (prev : Iio a → β) (y : β) (c : ι) (h : c < a) :
+      ext a prev y c = prev ⟨c, h⟩ := dite_eq_left h
+  have hself (a : ι) (prev : Iio a → β) (y : β) : ext a prev y a = y := dite_eq_right (lt_irrefl a)
+  obtain ⟨f, hf⟩ := exists_transfinite (fun a prev y ↦ P a (ext a prev y)) fun a prev hprev ↦ by
+    obtain ⟨y, hy⟩ := h a (ext a prev (Classical.arbitrary β)) fun b hb ↦ by
+      refine hP b _ _ (fun c hc ↦ ?_) (hprev ⟨b, hb⟩)
+      rw [hext a _ _ c (hc.trans_lt hb)]
+      rcases hc.eq_or_lt with hcb | hcb
+      · subst hcb
+        exact hself c (fun d ↦ prev ⟨d.val, d.property.trans hb⟩) (prev ⟨c, hb⟩)
+      · exact hext b (fun d ↦ prev ⟨d.val, d.property.trans hb⟩) (prev ⟨b, hb⟩) c hcb
+    refine ⟨y, hP a _ _ (fun c hc ↦ ?_) hy⟩
+    rcases hc.eq_or_lt with hca | hca
+    · subst hca
+      rw [Function.update_self]
+      exact (hself _ _ _).symm
+    · rw [Function.update_of_ne hca.ne, hext a _ _ c hca, hext a _ _ c hca]
+  refine ⟨f, fun a ↦ hP a _ _ (fun c hc ↦ ?_) (hf a)⟩
+  rcases hc.eq_or_lt with hca | hca
+  · subst hca
+    exact hself c (fun b ↦ f b.val) (f c)
+  · exact hext a (fun b ↦ f b.val) (f a) c hca
+
 /-- A countable family of infinite sets that is a chain modulo finite sets has an infinite
 pseudointersection. -/
 theorem exists_pseudointersection {ι : Type*} [Countable ι] (B : ι → Set ℕ)

@@ -26,7 +26,7 @@ open Set Cardinal unitInterval
 namespace TopologyByExample.OpenProblems.Resolved.CubeFaces
 
 /-- Recursion along a well-founded relation for conditions that only depend on earlier values. -/
-theorem exists_rec {α β : Type*} [Preorder α] [WellFoundedLT α] [Nonempty β]
+public theorem exists_rec {α β : Type*} [Preorder α] [WellFoundedLT α] [Nonempty β]
     (R : α → (α → β) → β → Prop)
     (hR : ∀ a f g y, (∀ b < a, f b = g b) → R a f y → R a g y)
     (h : ∀ a f, ∃ y, R a f y) : ∃ f : α → β, ∀ a, R a f (f a) := by

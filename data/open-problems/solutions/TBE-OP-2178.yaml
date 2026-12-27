@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2178
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerSplitting.op2178
+forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+notes: >-
+  Assume that there is a reaping family of size at most ℵ₁ and that the grouping principle
+  for ℵ₁ families holds; both are true in the Miller model. Then a set of reals satisfies
+  Split(Λ, Λ) if and only if it has the Hurewicz property, so Split(Λ, Λ) is preserved by
+  finite unions. If a sequence of open covers of a set of reals has no bound, continuous
+  selections attach to every point an infinite set of natural numbers, a finite-to-one map
+  turns these sets into a reaping family, and the corresponding open sets, slightly
+  modified, form a large cover that does not split. The converse, that Hurewicz sets satisfy
+  Split(Λ, Λ), is due to M. Scheepers. The equivalence under the inequality u < g and its
+  consequence for unions are due to L. Zdomskyy, A semifilter approach to selection
+  principles, Comment. Math. Univ. Carolin. 46 (2005), 525-539. The behaviour under the
+  continuum hypothesis, which the source asks about, is not settled here.
+points: 30
