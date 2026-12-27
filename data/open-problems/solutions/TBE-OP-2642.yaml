@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2642
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenUniversals.op2642_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Assume the continuum hypothesis. The interval split at the points of an entangled set of
+  reals is compact Hausdorff and not second countable, and its open subsets, topologized by
+  recording their rational subintervals and the positions of their ends at split points,
+  form a regular Hausdorff hereditarily Lindelöf space parametrizing a universal open set.
+  Entangled sets are due to Abraham, Rubin and Shelah and to Todorcevic.
+points: 30
