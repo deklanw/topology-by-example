@@ -1,0 +1,26 @@
+problem_id: TBE-OP-3512
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SpreadDSeparable.op3512
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.GchNoUniverse.gchNoUniverseConsistentWithZFC
+notes: >-
+  If the generalized continuum hypothesis holds and there are no inaccessible cardinals,
+  then iw(X) ≤ s(X) implies that C_p(X) is d-separable, for every Tychonoff space X. More
+  generally ZFC proves this for X unless iw(X) = s(X) is an uncountable regular limit
+  cardinal which is not the size of a discrete subspace of X. Let κ = iw(X) be uncountable.
+  Then C_p(X) has a dense set of κ bounded functions. Each of them is changed near a point
+  p, where it gets a large negative value, and near a point q, where it gets a large
+  positive value, in infinitely many ways with disjoint neighbourhoods; the changed
+  functions are still dense. The points are taken from discrete subspaces of X in such a way
+  that p determines a discrete subspace which contains q and does not meet a neighbourhood
+  of p. Then the changed functions with a common bound form a discrete set. If X has no
+  discrete subspace of size κ, then κ is a singular limit cardinal, and there are enough
+  such subspaces, of sizes cofinal in κ. V. V. Tkachuk had proved the case in which X has a
+  discrete subspace of size κ. Whether the implication can fail if there are weakly
+  inaccessible cardinals is not settled here.
+points: 30
