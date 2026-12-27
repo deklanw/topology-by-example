@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.Definitions
+public import TopologyByExample.Theorems.HurewiczGroupable
 public import TopologyByExample.OpenProblems.Resolved.SmallHitting
 import Mathlib.Analysis.SpecificLimits.Basic
 
@@ -32,90 +33,20 @@ open SelectionPrinciples
 points lies in only finitely many of the corresponding intervals. -/
 theorem exists_radii {Y : Set ℝ} (hY : IsHurewiczSpace Y) {z : ℕ → ℝ} (hz : ∀ i, z i ∉ Y) :
     ∃ ε : ℕ → ℝ, (∀ i, 0 < ε i) ∧ ∀ x ∈ Y, ∀ᶠ i in atTop, ε i < |x - z i| := by
-  classical
-  let W (n m : ℕ) : Set Y := {x | ∀ j ∈ Finset.range (n + 1), (1 / 2 : ℝ) ^ m < |x.val - z j|}
-  have hmono (n) {m m' : ℕ} (h : m ≤ m') : W n m ⊆ W n m' := fun x hx j hj ↦
-    (pow_le_pow_of_le_one (by norm_num) (by norm_num) h).trans_lt (hx j hj)
-  have hanti {n n' : ℕ} (h : n ≤ n') (m) : W n' m ⊆ W n m := fun x hx j hj ↦
-    hx j (Finset.mem_range.mpr (by have := Finset.mem_range.mp hj; omega))
-  by_cases hall : ∀ n, ∃ m, W n m = univ
-  · choose m hm using hall
-    refine ⟨fun n ↦ (1 / 2) ^ m n, fun n ↦ by positivity,
-      fun x hx ↦ Eventually.of_forall fun n ↦ ?_⟩
-    have h1 : (⟨x, hx⟩ : Y) ∈ W n (m n) := by rw [hm]; trivial
-    exact h1 n (Finset.mem_range.mpr n.lt_succ_self)
-  push Not at hall
-  obtain ⟨N, hN⟩ := hall
-  have hN' (n m : ℕ) : W (N + n) m ≠ univ := fun h ↦
-    hN m (eq_univ_of_univ_subset (h ▸ hanti (Nat.le_add_right N n) m))
-  have hopen (n m : ℕ) : IsOpen (W n m) := by
-    have : W n m = ⋂ j ∈ Finset.range (n + 1), {x : Y | (1 / 2 : ℝ) ^ m < |x.val - z j|} := by
-      ext x
-      simp [W]
-    rw [this]
-    exact isOpen_biInter_finset fun j _ ↦
-      isOpen_lt continuous_const (continuous_subtypeVal.sub continuous_const).abs
-  have hcov (n : ℕ) (x : Y) : ∃ m, x ∈ W n m := by
-    have h1 : ∀ᶠ m in atTop, ∀ j ∈ Finset.range (n + 1), (1 / 2 : ℝ) ^ m < |x.val - z j| := by
-      refine (eventually_all_finset _).mpr fun j _ ↦ ?_
-      refine (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).eventually
-        (gt_mem_nhds (abs_pos.mpr (sub_ne_zero.mpr fun h : x.val = z j ↦ hz j (h ▸ x.property))))
-    exact h1.exists
-  have hfin (n : ℕ) (F : Set (Set Y)) (hF : F.Finite) (hs : F ⊆ range (W n)) :
-      ∃ m, ⋃₀ F ⊆ W n m := by
-    induction F, hF using Set.Finite.induction_on with
-    | empty => exact ⟨0, by simp⟩
-    | @insert a F _ _ ih =>
-      obtain ⟨m, hm⟩ := ih fun b hb ↦ hs (mem_insert_of_mem _ hb)
-      obtain ⟨m', rfl⟩ := hs (mem_insert _ _)
-      refine ⟨max m m', ?_⟩
-      rw [sUnion_insert]
-      exact union_subset (hmono n (le_max_right _ _)) (hm.trans (hmono n (le_max_left _ _)))
-  obtain ⟨F, hF, hg⟩ := hY (fun n ↦ range (W (N + n))) fun n ↦ by
-    refine ⟨⟨⟨⟨_, mem_range_self 0⟩, fun x ↦ ?_, ?_⟩, ?_⟩, fun G hG hu ↦ ?_⟩
-    · obtain ⟨m, hm⟩ := hcov (N + n) x
-      exact ⟨_, mem_range_self m, hm⟩
-    · rintro ⟨m, hm⟩
-      exact hN' n m hm
-    · rintro _ ⟨m, rfl⟩
-      exact hopen _ m
-    · obtain ⟨m, hm⟩ := hfin (N + n) G G.finite_toSet hG
-      exact hN' n m (eq_univ_of_univ_subset (hu ▸ hm))
-  choose m hm using fun n ↦ hfin (N + n) (F n) (hF n).1 (hF n).2
-  let V (n : ℕ) : Set Y := ⋃₀ F n
-  have hex (i : ℕ) (D : Finset (Set Y)) : ∃ n, i ≤ n ∧ V n ∉ D := by
-    by_contra! hc
-    refine hg.2.infinite (((finite_Iio i).image V |>.union D.finite_toSet).subset ?_)
-    rintro _ ⟨n, rfl⟩
-    by_cases hn : n < i
-    · exact Or.inl ⟨n, hn, rfl⟩
-    · exact Or.inr (hc n (not_lt.mp hn))
-  choose c hc hc' using hex
-  let S : ℕ → Finset (Set Y) := fun n ↦ Nat.rec ∅ (fun n D ↦ insert (V (c n D)) D) n
-  let u (n : ℕ) : ℕ := c n (S n)
-  have hS (n : ℕ) : S (n + 1) = insert (V (u n)) (S n) := rfl
-  have hmem {i j : ℕ} (hij : i < j) : V (u i) ∈ S j := by
-    induction j, hij using Nat.le_induction with
-    | base => rw [hS]; exact Finset.mem_insert_self _ _
-    | succ j _ ih => rw [hS]; exact Finset.mem_insert_of_mem ih
-  have hinj : Function.Injective fun n ↦ V (u n) := by
-    have key {i j : ℕ} (hij : i < j) : V (u i) ≠ V (u j) := fun he ↦
-      hc' j (S j) (show V (u j) ∈ S j from he ▸ hmem hij)
-    intro i j he
-    rcases lt_trichotomy i j with hl | hl | hl
-    · exact (key hl he).elim
-    · exact hl
-    · exact (key hl he.symm).elim
-  refine ⟨fun i ↦ (1 / 2) ^ m (u i), fun i ↦ by positivity, fun x hx ↦ ?_⟩
-  have hf : {i | (⟨x, hx⟩ : Y) ∉ V (u i)}.Finite :=
-    ((hg.2.finite_missing ⟨x, hx⟩).preimage hinj.injOn).subset fun i hi ↦
-      ⟨mem_range_self (u i), hi⟩
-  have hev : ∀ᶠ i in cofinite, i ∉ {i | (⟨x, hx⟩ : Y) ∉ V (u i)} := hf.compl_mem_cofinite
-  rw [Nat.cofinite_eq_atTop] at hev
-  filter_upwards [hev] with i hi
-  exact hm (u i) (not_not.mp hi) i (Finset.mem_range.mpr (by
-    have : i ≤ u i := hc i (S i)
-    omega))
+  have hY' : Hurewicz Y := fun U hU hn ↦ by
+    obtain ⟨F, hF, hg⟩ := hY U fun n ↦ ⟨hU n, hn n⟩
+    refine ⟨fun n ↦ (hF n).1.toFinset, fun n ↦ ?_, ?_⟩
+    · rw [Finite.coe_toFinset]
+      exact (hF n).2
+    · simpa only [Finite.coe_toFinset] using hg
+  obtain ⟨b, hb⟩ := hY'.exists_bound (fun m i ↦ {x : Y | (1 / 2 : ℝ) ^ i < |x.val - z m|})
+    (fun m i ↦ isOpen_lt continuous_const (continuous_subtypeVal.sub continuous_const).abs)
+    fun m x ↦ ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).eventually
+      (gt_mem_nhds (abs_pos.mpr (sub_ne_zero.mpr fun h : x.val = z m ↦
+        hz m (h ▸ x.property))))).exists
+  refine ⟨fun m ↦ (1 / 2) ^ b m, fun m ↦ by positivity, fun x hx ↦ ?_⟩
+  filter_upwards [hb ⟨x, hx⟩] with m ⟨i, hi, hx'⟩
+  exact (pow_le_pow_of_le_one (by norm_num) (by norm_num) hi).trans_lt hx'
 
 /-- A hereditarily Hurewicz set of reals avoids sequences. -/
 theorem avoids_of_hurewicz {X : Set ℝ} (h : ∀ Y : Set ℝ, Y ⊆ X → IsHurewiczSpace Y) :

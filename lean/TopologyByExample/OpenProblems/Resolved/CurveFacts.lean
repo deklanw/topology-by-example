@@ -16,7 +16,7 @@ import Mathlib.Tactic
 
 The curve of the sequence of finite graphs in which each edge is replaced by four edges has no
 local cut points. Each of its cylinders contains the support of a map to the circle which is not a
-double, even after the addition of a map which vanishes on the cylinder.
+double on the cylinder.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
@@ -161,7 +161,7 @@ theorem noLocalCut : NoLocalCut Curve := by
 /-! ### Maps with small support -/
 
 /-- The points with a thread through a vertex. -/
-private def cyl (n : ℕ) (v : (graph n).V) : Set Curve := q '' {b | b.at n = v}
+def cyl (n : ℕ) (v : (graph n).V) : Set Curve := q '' {b | b.at n = v}
 
 private theorem conn_singleton (G : Graph) (v : G.V) : G.Conn {v} := by
   rintro B hB ⟨x, hx⟩ -
@@ -187,11 +187,21 @@ private theorem exists_meet {n : ℕ} {x y : (graph n).V} (h : (graph n).E x y) 
     ⟨_, ⟨b₀, Or.inl hb₀, rfl⟩, ⟨b₀, hb₀, rfl⟩⟩ ⟨_, ⟨c₀, Or.inr hc₀, rfl⟩, ⟨c₀, hc₀, rfl⟩⟩
   exact ⟨b, c, hb, hc, hbc.symm⟩
 
-/-- A cylinder contains the support of a map that is not a double. -/
-private theorem exists_step (n : ℕ) (v : (graph n).V) : ∃ v' : (graph (n + 2)).V,
+/-- A cylinder is nonempty. -/
+theorem cyl_nonempty (n : ℕ) (v : (graph n).V) : (cyl n v).Nonempty := by
+  obtain ⟨b, hb⟩ := exists_thread n v
+  exact ⟨q b, b, hb, rfl⟩
+
+/-- A cylinder is connected. -/
+theorem isPreconnected_cyl (n : ℕ) (v : (graph n).V) : IsPreconnected (cyl n v) :=
+  isPreconnected_level (conn_singleton _ v)
+
+/-- A cylinder contains the support of a map without a half on the cylinder. The map vanishes near
+a smaller cylinder. -/
+theorem exists_step (n : ℕ) (v : (graph n).V) : ∃ v' : (graph (n + 2)).V,
     cyl (n + 2) v' ⊆ cyl n v ∧ ∃ h : C(Curve, T), (∀ x ∉ cyl n v, h x = 0) ∧
-      (∀ x ∈ cyl (n + 2) v', h x = 0) ∧
-      ∀ g : C(Curve, T), (∀ x ∈ cyl n v, g x = 0) → ¬ ∃ s : C(Curve, T), h + g = 2 • s := by
+      (∃ O, IsOpen O ∧ cyl (n + 2) v' ⊆ O ∧ ∀ x ∈ O, h x = 0) ∧
+      ¬ ∃ s : Curve → T, ContinuousOn s (cyl n v) ∧ ∀ x ∈ cyl n v, 2 • s x = h x := by
   classical
   let a (i : Fin 4) : (graph (n + 1)).V := up (G := graph n) v v i ((graph n).refl v)
   have ha (i j : Fin 4) : (graph (n + 1)).E (a i) (a j) := E_of_down_eq rfl
@@ -247,17 +257,23 @@ private theorem exists_step (n : ℕ) (v : (graph n).V) : ∃ v' : (graph (n + 2
     refine ContinuousOn.union_of_isClosed ?_ ?_ hXc hZ
     · exact (Continuous.continuousOn (by fun_prop)).congr hhX
     · exact continuousOn_const.congr hhZ
-  refine ⟨u 2 2 0, ?_, ⟨h, hcont⟩, fun x hx ↦ ite_eq_right fun hxX ↦ hx ?_, fun x hx ↦ hhZ x ?_, ?_⟩
+  have haa {i j : Fin 4} (h : a i = a j) : i = j := congrArg (idx (G := graph n)) h
+  refine ⟨u 2 2 0, ?_, ⟨h, hcont⟩, fun x hx ↦ ite_eq_right fun hxX ↦ hx ?_,
+    ⟨star (n + 2) (u 2 2 0), isOpen_star _ _, ?_, fun x hx ↦ hhZ x ?_⟩, ?_⟩
   · rintro _ ⟨b, hb, rfl⟩
     exact ⟨b, hsub _ _ _ hb, rfl⟩
   · obtain ⟨b, hb, rfl⟩ := hxX
     exact ⟨b, hsub _ _ _ hb, rfl⟩
-  · obtain ⟨b, hb, rfl⟩ := hx
-    exact ⟨b, fun h1 ↦ absurd (hu (hb.symm.trans h1)).1 (by decide), rfl⟩
-  rintro g hg ⟨s, hs⟩
-  have hs (x : Curve) (hx : x ∈ cyl n v) : 2 • s x = h x := by
-    have h1 : h x + g x = 2 • s x := congrArg (fun f : C(Curve, T) ↦ f x) hs
-    rw [← h1, hg x hx, add_zero]
+  · rintro _ ⟨b, hb, rfl⟩
+    exact (show b.at (n + 2) = u 2 2 0 from hb) ▸ self_mem_star (n + 2) b
+  · obtain ⟨b, hb, rfl⟩ := star_subset _ _ hx
+    refine ⟨b, fun h1 ↦ ?_, rfl⟩
+    have h2 : (graph (n + 2)).E X (u 2 2 0) := (show b.at (n + 2) = X from h1) ▸ hb
+    rcases h2 with h2 | ⟨h2, -, -⟩
+    · exact absurd (haa h2) (by decide)
+    · exact absurd (haa h2) (by decide)
+  rintro ⟨s, hsc, hs⟩
+  have hs (x : Curve) (hx : x ∈ cyl n v) : 2 • s x = h x := hs x hx
   -- two points of the frontier of the support
   obtain ⟨b₁, c₁, hb₁, hc₁, h1⟩ := exists_meet (n := n + 2) (x := X) (y := Y)
     (E_up (G := graph (n + 1)) 0 (ha 0 1))
@@ -265,8 +281,11 @@ private theorem exists_step (n : ℕ) (v : (graph n).V) : ∃ v' : (graph (n + 2
     (E_of_down_eq rfl)
   have key1 : s (q b₁) - ((ψ (q b₁) / 2 : ℝ) : T) = s (q b₀) - ((ψ (q b₀) / 2 : ℝ) : T) := by
     refine eq_of_torsion_map (f := fun x ↦ s x - ((ψ x / 2 : ℝ) : T))
-      (isPreconnected_level (conn_singleton _ X)) (Continuous.continuousOn (by fun_prop)) ?_
+      (isPreconnected_level (conn_singleton _ X)) ((hsc.mono ?_).sub
+        (Continuous.continuousOn (by fun_prop))) ?_
       ⟨b₁, hb₁, rfl⟩ ⟨b₀, hb₀, rfl⟩
+    · rintro _ ⟨b, hb, rfl⟩
+      exact ⟨b, hsub _ _ _ hb, rfl⟩
     rintro _ ⟨b, hb, rfl⟩
     rw [smul_sub, hs _ ⟨b, hsub _ _ _ hb, rfl⟩, hhX _ ⟨b, hb, rfl⟩, ← AddCircle.coe_nsmul]
     simp [mul_div_cancel₀]
@@ -274,8 +293,9 @@ private theorem exists_step (n : ℕ) (v : (graph n).V) : ∃ v' : (graph (n + 2
     have h2 : (graph (n + 2)).Conn (({Y} ∪ {u 1 0 1}) ∪ {u 0 1 1}) :=
       ((conn_singleton _ Y).union (conn_singleton _ (u 1 0 1)) rfl rfl (E_of_down_eq rfl)).union
         (conn_singleton _ (u 0 1 1)) (Or.inr rfl) rfl (E_up (G := graph (n + 1)) 1 (ha 1 0))
-    refine eq_of_torsion_map (f := s) (isPreconnected_level h2) s.continuous.continuousOn ?_
+    refine eq_of_torsion_map (f := s) (isPreconnected_level h2) (hsc.mono ?_) ?_
       ⟨c₁, Or.inl (Or.inl hc₁), rfl⟩ ⟨c₀, Or.inr hc₀, rfl⟩
+    · rintro _ ⟨b, (hb | hb) | hb, rfl⟩ <;> exact ⟨b, hsub _ _ _ hb, rfl⟩
     rintro _ ⟨b, (hb | hb) | hb, rfl⟩
     · rw [hs _ ⟨b, hsub _ _ _ hb, rfl⟩]
       exact hhZ _ ⟨b, fun h ↦ hXY (h.symm.trans hb), rfl⟩
@@ -297,23 +317,33 @@ theorem exists_sequence : ∃ (o : Curve) (B : Set Curve), IsOpen B ∧ o ∈ B 
     ∃ h : ℕ → C(Curve, T), (∀ n, ∀ x ∈ B, h n x = 0) ∧
       ∀ i j, i < j → ¬ ∃ s : C(Curve, T), h j - h i = 2 • s := by
   choose f hf h h0 h1 h2 using exists_step
+  choose O hO hfO h1 using h1
   let S : ℕ → Σ n, (graph n).V := Nat.rec ⟨0, ()⟩ fun _ p ↦ ⟨p.1 + 2, f p.1 p.2⟩
   let V (n : ℕ) : Set Curve := cyl (S n).1 (S n).2
   let H (n : ℕ) : C(Curve, T) := h (S n).1 (S n).2
   have hV : Antitone V := antitone_nat_of_succ_le fun n ↦ hf (S n).1 (S n).2
   have hH0 (n : ℕ) (x : Curve) (hx : x ∉ V n) : H n x = 0 := h0 _ _ x hx
-  have hH1 (n : ℕ) (x : Curve) (hx : x ∈ V (n + 1)) : H n x = 0 := h1 _ _ x hx
+  have hH1 (n : ℕ) (x : Curve) (hx : x ∈ V (n + 1)) : H n x = 0 := h1 _ _ x (hfO _ _ hx)
   obtain ⟨o, ho⟩ : ∃ o, o ∉ V 1 := by
     by_contra! hcon
-    refine h2 (S 0).1 (S 0).2 0 (fun _ _ ↦ rfl) ⟨0, ContinuousMap.ext fun x ↦ ?_⟩
-    change H 0 x + 0 = 2 • 0
-    rw [hH1 0 x (hcon x), smul_zero, add_zero]
+    refine h2 (S 0).1 (S 0).2 ⟨0, continuousOn_const, fun x _ ↦ ?_⟩
+    exact (smul_zero 2).trans (hH1 0 x (hcon x)).symm
   refine ⟨o, (V 1)ᶜ, (isClosed_level _ (· = (S 1).2)).isOpen_compl, ho, fun n ↦ H (n + 1),
     fun n x hx ↦ hH0 (n + 1) x fun h ↦ hx (hV (Nat.le_add_left 1 n) h), fun i j hij ⟨s, hs⟩ ↦ ?_⟩
-  refine h2 (S (j + 1)).1 (S (j + 1)).2 (-H (i + 1)) (fun x hx ↦ ?_) ⟨s, ?_⟩
-  · change -H (i + 1) x = 0
-    rw [hH1 (i + 1) x (hV (show i + 1 + 1 ≤ j + 1 by omega) hx), neg_zero]
-  · rw [← hs, sub_eq_add_neg]
+  refine h2 (S (j + 1)).1 (S (j + 1)).2 ⟨s, s.continuous.continuousOn, fun x hx ↦ ?_⟩
+  have h3 : H (j + 1) x - H (i + 1) x = 2 • s x := congrArg (fun f : C(Curve, T) ↦ f x) hs
+  rw [← h3, hH1 (i + 1) x (hV (show i + 1 + 1 ≤ j + 1 by omega) hx), sub_zero]
+
+/-- There are two maps to the circle with disjoint supports and without halves. One of them has no
+half on a connected set, and the other one vanishes near this set. -/
+theorem exists_pair : ∃ (φ a : C(Curve, T)) (A O : Set Curve), IsOpen O ∧ A ⊆ O ∧
+    IsPreconnected A ∧ A.Nonempty ∧ (∀ x ∈ O, φ x = 0) ∧ (∀ x ∉ A, a x = 0) ∧
+    (¬ ∃ s : Curve → T, ContinuousOn s A ∧ ∀ x ∈ A, 2 • s x = a x) ∧
+    ¬ ∃ s : C(Curve, T), ∀ x, 2 • s x = φ x := by
+  obtain ⟨v, -, φ, -, ⟨O, hO, hvO, hφ⟩, h⟩ := exists_step 0 ()
+  obtain ⟨-, -, a, ha, -, h'⟩ := exists_step 2 v
+  exact ⟨φ, a, _, O, hO, hvO, isPreconnected_cyl _ _, cyl_nonempty _ _, hφ, ha, h',
+    fun ⟨s, hs⟩ ↦ h ⟨s, s.continuous.continuousOn, fun x _ ↦ hs x⟩⟩
 
 end GraphCurve
 

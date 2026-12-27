@@ -66,6 +66,9 @@ public def size (C : Set Split) : ℝ≥0∞ := mu (proj '' C)
 public theorem size_mono {C D : Set Split} (h : C ⊆ D) : size C ≤ size D :=
   measure_mono (image_mono h)
 
+public theorem size_empty : size ∅ = 0 := by
+  rw [size, image_empty, measure_empty]
+
 public theorem size_ne_top (C : Set Split) : size C ≠ ∞ := measure_ne_top _ _
 
 public theorem size_union_le (C D : Set Split) : size (C ∪ D) ≤ size C + size D := by

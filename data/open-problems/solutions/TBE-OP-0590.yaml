@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0590
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HausdorffSquares.op0590_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+notes: >-
+  Assume ◇. There is a compact Hausdorff space of size greater than that of the continuum
+  whose square is hereditarily separable (Ivanov, after Fedorchuk). All discrete subspaces
+  of the square are countable, and in a regular space the points of a countable closed
+  discrete set can be separated by pairwise disjoint open sets, so every subspace of the
+  square is collectionwise Hausdorff, while the space is not metrizable.
+points: 90

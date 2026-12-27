@@ -49,7 +49,7 @@ theorem exists_compact_open {X : Type*} [TopologicalSpace X] [LocallyCompactSpac
 /-- The homeomorphism group is a topological group if no compact open set is mapped onto a proper
 subset of itself. -/
 public theorem compactOpenHomeoGroup {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
-    [T2Space X] [ZeroDimensionalSpace X]
+    [ZeroDimensionalSpace X]
     (hX : ∀ C : Set X, IsCompact C → IsOpen C → ∀ h : X ≃ₜ X, h '' C ⊆ C → h '' C = C) :
     CompactOpenHomeoGroup X := by
   let t : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X

@@ -6,11 +6,11 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.QagtPartQ3
+public import TopologyByExample.OpenProblems.Resolved.CubeInner
 import Mathlib.Analysis.Convex.PathConnected
 import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 import Mathlib.Tactic
 import Mathlib.Topology.Instances.ZMod
-import TopologyByExample.OpenProblems.Resolved.CubeInner
 
 /-!
 # A topological group in the Hilbert cube which lies in no copy of `ℝ^ℕ`
@@ -62,26 +62,29 @@ public theorem joinedIn_compl {K : Set (ℕ → ℝ)} (hK : IsCompact K) {a b : 
   linarith
 
 /-- The real line as the open interval in the segment. -/
-noncomputable def line (t : ℝ) : Seg :=
+public noncomputable def line (t : ℝ) : Seg :=
   ⟨(Homeomorph.unitBall t : ℝ), by
     have h := (Homeomorph.unitBall t).property
     rw [mem_ball_zero_iff, Real.norm_eq_abs] at h
     exact abs_le.1 h.le⟩
 
-theorem isEmbedding_line : IsEmbedding line := by
+/-- The line is embedded into the segment. -/
+public theorem isEmbedding_line : IsEmbedding line := by
   have h : IsEmbedding fun t : ℝ ↦ (Homeomorph.unitBall t : ℝ) :=
     IsEmbedding.subtypeVal.comp Homeomorph.unitBall.isEmbedding
   refine IsEmbedding.of_comp (f := line) (g := Subtype.val) ?_ continuous_subtypeVal h
   exact (continuous_subtypeVal.comp Homeomorph.unitBall.continuous).subtype_mk _
 
-theorem mem_range_line {y : Seg} (hy : Inner y) : y ∈ range line := by
+/-- The open interval belongs to the image of the line. -/
+public theorem mem_range_line {y : Seg} (hy : Inner y) : y ∈ range line := by
   refine ⟨Homeomorph.unitBall.symm ⟨y, ?_⟩, Subtype.ext ?_⟩
   · rw [mem_ball_zero_iff, Real.norm_eq_abs]
     exact hy
   · change ((Homeomorph.unitBall (Homeomorph.unitBall.symm _) : Metric.ball (0 : ℝ) 1) : ℝ) = y
     rw [Homeomorph.apply_symm_apply]
 
-theorem inner_line (t : ℝ) : Inner (line t) := by
+/-- The image of the line belongs to the open interval. -/
+public theorem inner_line (t : ℝ) : Inner (line t) := by
   have h := (Homeomorph.unitBall t).property
   rwa [mem_ball_zero_iff, Real.norm_eq_abs] at h
 
@@ -192,7 +195,7 @@ noncomputable def sumHomeo : (ℕ → ℝ) ⊕ (ℕ → ℝ) ≃ₜ ZMod 2 × (�
       · exact continuous_inr }
 
 /-- A space homeomorphic to a topological group has a group structure of this kind. -/
-theorem exists_group {X G : Type*} [TopologicalSpace X] [TopologicalSpace G] [Group G]
+public theorem exists_group {X G : Type*} [TopologicalSpace X] [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] (e : X ≃ₜ G) : ∃ _ : Group X, IsTopologicalGroup X := by
   let _ : Group X := e.toEquiv.group
   let f : X →* G :=
