@@ -29,7 +29,7 @@ Deklan Webster.
 
 open Set Filter Order Cardinal
 
-namespace TopologyByExample.OpenProblems.Resolved.LadderSpace
+namespace TopologyByExample.OpenProblems.Resolved.CptLadderSpace
 
 open CountableStationary
 
@@ -192,4 +192,4 @@ theorem exists_ladder (h : OrdinalCombinatorics.Diamond) : ∃ L : Ladder,
   have hi : (i : ℕ) < q μ := hqn ▸ i.isLt
   simpa [List.getElem?_ofFn, hi] using h'
 
-end TopologyByExample.OpenProblems.Resolved.LadderSpace
+end TopologyByExample.OpenProblems.Resolved.CptLadderSpace

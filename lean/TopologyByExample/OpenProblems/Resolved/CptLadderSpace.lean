@@ -33,7 +33,7 @@ Deklan Webster.
 
 open Set Filter Topology
 
-namespace TopologyByExample.OpenProblems.Resolved.LadderSpace
+namespace TopologyByExample.OpenProblems.Resolved.CptLadderSpace
 
 /-- The points: countable ordinals (levels) with a natural number. -/
 abbrev Pt := OmegaOne × ℕ
@@ -308,4 +308,4 @@ theorem exists_bound {K : Set (Space L)} (hK : IsCompact K) : ∃ b, ∀ x ∈ K
 
 end Space
 
-end TopologyByExample.OpenProblems.Resolved.LadderSpace
+end TopologyByExample.OpenProblems.Resolved.CptLadderSpace

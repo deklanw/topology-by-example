@@ -32,7 +32,7 @@ Deklan Webster.
 
 open Set Filter Topology OnePoint Cardinal
 
-namespace TopologyByExample.OpenProblems.Resolved.LadderSpace
+namespace TopologyByExample.OpenProblems.Resolved.CptLadderSpace
 
 open CountableStationary
 
@@ -244,4 +244,4 @@ theorem countable_of_pointFinite (hL : Guesses L) (𝒰 : Set (Set (CpSpace (One
     (fun k ↦ ⟨hUm _, hmem _ (Nat.le_add_right _ _)⟩) (hfin g)
   exact Nat.add_left_cancel (hainj (hinj h))
 
-end TopologyByExample.OpenProblems.Resolved.LadderSpace
+end TopologyByExample.OpenProblems.Resolved.CptLadderSpace

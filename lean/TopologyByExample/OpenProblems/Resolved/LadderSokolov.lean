@@ -34,7 +34,7 @@ Deklan Webster.
 
 open Set Filter Topology OnePoint
 
-namespace TopologyByExample.OpenProblems.Resolved.LadderSpace
+namespace TopologyByExample.OpenProblems.Resolved.CptLadderSpace
 
 open CountableStationary QagtPartQ2
 
@@ -191,4 +191,4 @@ theorem not_metrizableSpace : ¬TopologicalSpace.MetrizableSpace (OnePoint (Spac
   obtain ⟨μ, hμ, hlt⟩ := mem_iUnion₂.1 (htu (mem_univ ((b, 0) : Pt)))
   exact (hb hμ).not_gt hlt
 
-end TopologyByExample.OpenProblems.Resolved.LadderSpace
+end TopologyByExample.OpenProblems.Resolved.CptLadderSpace

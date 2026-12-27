@@ -23,7 +23,7 @@ Deklan Webster.
 
 @[expose] public section
 
-namespace TopologyByExample.OpenProblems.Resolved.LadderSpace
+namespace TopologyByExample.OpenProblems.Resolved.CptLadderSpace
 
 open QagtPartQ2
 
@@ -37,4 +37,4 @@ theorem op3450_of_diamond : OrdinalCombinatorics.Diamond →
   exact not_metrizableSpace (h (OnePoint (Space L)) inferInstance inferInstance (isSokolovSpace hL)
     (countable_of_pointFinite hG))
 
-end TopologyByExample.OpenProblems.Resolved.LadderSpace
+end TopologyByExample.OpenProblems.Resolved.CptLadderSpace

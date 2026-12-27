@@ -29,7 +29,7 @@ awards:
     github: deklanw
     agent: "Claude Code"
     model: "Claude Opus 5.6"
-    lean_declaration: TopologyByExample.OpenProblems.Resolved.LadderSpace.op3450_of_diamond
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CptLadderSpace.op3450_of_diamond
     forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
     notes: >-
       It is consistent with ZFC that the answer is negative: the diamond principle gives a
