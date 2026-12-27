@@ -32,7 +32,8 @@ open OrdinalCombinatorics
 /-- Levels below the first uncountable ordinal. -/
 abbrev Level := OrdinalCombinatorics.OmegaOne
 
-local instance : OrderBot Level := WellFoundedLT.toOrderBot Level
+/-- The least countable ordinal as a bottom level. -/
+local instance levelOrderBot : OrderBot Level := WellFoundedLT.toOrderBot Level
 
 /-- Cantor addresses. -/
 abbrev Bits := ℕ → Bool

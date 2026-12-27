@@ -254,7 +254,7 @@ private theorem closure_injective (h : Splits X) {D : Set X} (hD : D.Countable) 
   obtain ⟨n, hn⟩ := hs' fun n ↦ (s n).restrict (closure D)
   exact hn (hs (fun n ↦ (s n).restrict (closure D)) n)
 
-private theorem separable [CompactSpace X] [T2Space X] (h : Splits X) : SeparableSpace X := by
+private theorem separable [CompactSpace X] (h : Splits X) : SeparableSpace X := by
   by_contra hns
   obtain ⟨x, hx⟩ := Szentmiklossy.exists_leftSeparated hns
   let G : Set X := ⋃ α, closure (x '' Iio α)
@@ -286,7 +286,7 @@ private theorem separable [CompactSpace X] [T2Space X] (h : Splits X) : Separabl
     ⟨Order.succ (Order.succ β), subset_closure ⟨_, mem_Iio.mpr (Order.lt_succ _), rfl⟩⟩
   exact hx _ (hinj (mem_iUnion.mpr ⟨_, hw⟩) hxG he ▸ hw)
 
-private theorem metrizable [CompactSpace X] [T2Space X] (h : Splits X) : MetrizableSpace X := by
+private theorem metrizable [CompactSpace X] (h : Splits X) : MetrizableSpace X := by
   have := separable h
   obtain ⟨D, hD, hDd⟩ := exists_countable_dense X
   obtain ⟨s, hs⟩ := closure_injective h hD

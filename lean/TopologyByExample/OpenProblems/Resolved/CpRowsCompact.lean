@@ -28,7 +28,7 @@ namespace TopologyByExample.OpenProblems.Resolved.DiamondCp
 
 open Filter OrdinalCombinatorics
 
-local instance : OrderBot Level := WellFoundedLT.toOrderBot Level
+attribute [local instance] levelOrderBot
 
 variable {G : System}
 

@@ -29,7 +29,7 @@ namespace TopologyByExample.OpenProblems.Resolved.DiamondCp
 
 open Filter OrdinalCombinatorics Opit1MobiOrderedCpMauldin
 
-local instance : OrderBot Level := WellFoundedLT.toOrderBot Level
+attribute [local instance] levelOrderBot
 
 /-- The final segment starting at level a. -/
 def step (a b : Level) : ℝ := if a ≤ b then 1 else 0

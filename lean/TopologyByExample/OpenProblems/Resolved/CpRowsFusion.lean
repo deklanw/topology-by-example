@@ -25,7 +25,7 @@ open scoped Cardinal
 
 namespace TopologyByExample.OpenProblems.Resolved.DiamondCp
 
-local instance : OrderBot Level := WellFoundedLT.toOrderBot Level
+attribute [local instance] levelOrderBot
 
 /-- A cylinder in the Boolean cube. -/
 abbrev Box := Finset (Col × Bool)

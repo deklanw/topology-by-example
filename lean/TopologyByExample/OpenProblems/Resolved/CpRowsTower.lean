@@ -27,7 +27,7 @@ namespace TopologyByExample.OpenProblems.Resolved.DiamondCp
 
 open OrdinalCombinatorics Cardinal
 
-local instance : OrderBot Level := WellFoundedLT.toOrderBot Level
+attribute [local instance] levelOrderBot
 
 /-- The two compatibility conditions on the addresses. -/
 structure Tower (G : System) : Prop where

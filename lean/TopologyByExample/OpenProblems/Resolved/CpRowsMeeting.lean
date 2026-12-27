@@ -75,7 +75,7 @@ private theorem impose (j : Bool) {n : ℕ} (x : Fin n → OmegaOne) (r : OmegaO
     exact ha' i ⟨x i, hlt _ hi⟩ (by simp [a, hi])
 
 include hu hg in
-private theorem meeting (hd : Surjective D) (j : Bool) {ι : Type} [Finite ι] [Nonempty ι] :
+private theorem meeting (hd : Surjective D) (j : Bool) {ι : Type} [Finite ι] :
     Space.HasClosureMeeting (ι := ι) u (bounds p j) := by
   classical
   let := Fintype.ofFinite ι
