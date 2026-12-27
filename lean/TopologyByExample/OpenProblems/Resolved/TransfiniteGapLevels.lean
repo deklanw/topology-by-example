@@ -30,8 +30,11 @@ variable {Y : Type} [TopologicalSpace Y] {S T : Set Y}
 
 /-- The three kinds of levels in the cutting hierarchy. -/
 inductive Level : Ordinal.{0} → Set Y → Prop
+  /-- A finite cutting bound. -/
   | fin {k : ℕ} {K : Set Y} (h : Cut k K) : Level k K
+  /-- One cut leaves a finite cutting bound. -/
   | limit {K : Set Y} (h : Limit K) : Level ω K
+  /-- Two cuts leave a finite cutting bound. -/
   | last {K : Set Y} (h : Step K Limit) : Level (ω + 1) K
 
 private theorem limit_mono (h : Limit S) (ht : T ⊆ S) : Limit T := by

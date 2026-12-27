@@ -48,7 +48,7 @@ variable {p : ℝ → E}
 theorem mem_chain {t : ℝ} (ht : 0 ≤ t) : (t / (1 + t), p t) ∈ chain p :=
   subset_closure ⟨t, ht, rfl⟩
 
-private theorem fst_mem {z : ℝ × E} (hz : z ∈ chain p) : z.1 ∈ Icc (0 : ℝ) 1 := by
+theorem fst_mem {z : ℝ × E} (hz : z ∈ chain p) : z.1 ∈ Icc (0 : ℝ) 1 := by
   refine closure_minimal ?_ (isClosed_Icc.preimage continuous_fst) hz
   rintro _ ⟨t, ht, rfl⟩
   have ht : 0 ≤ t := ht
@@ -61,7 +61,8 @@ private theorem exists_seq {z : ℝ × E} (hz : z ∈ chain p) : ∃ t : ℕ →
   obtain rfl : (fun n ↦ (t n / (1 + t n), p (t n))) = v := funext htv
   exact ⟨t, ht, (continuous_fst.tendsto z).comp hvz, (continuous_snd.tendsto z).comp hvz⟩
 
-private theorem snd_eq (hp : Continuous p) {z : ℝ × E} (hz : z ∈ chain p) (h1 : z.1 < 1) :
+/-- Before the end, the closure is the graph itself. -/
+theorem snd_eq (hp : Continuous p) {z : ℝ × E} (hz : z ∈ chain p) (h1 : z.1 < 1) :
     z.2 = p (z.1 / (1 - z.1)) := by
   obtain ⟨t, ht, h2, h3⟩ := exists_seq hz
   refine tendsto_nhds_unique h3 (((hp.tendsto _).comp

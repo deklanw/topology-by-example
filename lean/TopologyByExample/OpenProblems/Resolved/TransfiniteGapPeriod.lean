@@ -73,6 +73,7 @@ def via (j : J) (x : X) : Bit := F.D 0 j x + F.D 1 j x
 /-- The square with fine vertices j and k. -/
 def period (j k : J) (x : X) : Bit := F.via j x + F.via k x
 
+/-- A square period is constant near each point where its four vertices are active. -/
 theorem period_near (p : X) (hs : ∀ i, S.Active (f p) i) {j k : J}
     (hj : T.Active (f p) j) (hk : T.Active (f p) k) :
     ∀ᶠ x in 𝓝 p, F.period j k x = F.period j k p := by
@@ -89,6 +90,7 @@ theorem period_near (p : X) (hs : ∀ i, S.Active (f p) i) {j k : J}
 /-- A section for reading the period on the base. -/
 def liftPoint (hf : Stage f) (z : Z) : X := (hf.onto z).choose
 
+/-- The selected point belongs to the requested fibre. -/
 theorem liftPoint_mem (hf : Stage f) (z : Z) : liftPoint hf z ∈ f ⁻¹' {z} :=
   (hf.onto z).choose_spec
 
@@ -119,6 +121,7 @@ def overlap (hf : Stage f) (x y : Z) : Bit :=
 def error (hf : Stage f) : Two Z :=
   fun x y z ↦ F.overlap hf x y * (S.pick y + S.pick z)
 
+/-- On small sets the period can be read on any nearby fibre. -/
 theorem local_period [CompactSpace X] [Finite J] (hf : Stage f) {p : Z}
     (hs : ∀ i, S.Active p i) :
     ∀ᶠ U in (𝓝 p).smallSets, ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, ∀ w ∈ f ⁻¹' {z},
