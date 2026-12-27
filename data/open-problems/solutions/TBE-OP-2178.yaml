@@ -19,8 +19,7 @@ awards:
       modified, form a large cover that does not split. The converse, that Hurewicz sets satisfy
       Split(Λ, Λ), is due to M. Scheepers. The equivalence under the inequality u < g and its
       consequence for unions are due to L. Zdomskyy, A semifilter approach to selection
-      principles, Comment. Math. Univ. Carolin. 46 (2005), 525-539. The behaviour under the
-      continuum hypothesis, which the source asks about, is not settled here.
+      principles, Comment. Math. Univ. Carolin. 46 (2005), 525-539.
     points: 30
   - resolution: consistent
     side: consistent_not

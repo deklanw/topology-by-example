@@ -16,7 +16,7 @@ awards:
       inequality u < g by L. Zdomskyy, A semifilter approach to selection principles, Comment.
       Math. Univ. Carolin. 46 (2005), 525-539. The product of a Hurewicz space with a compact
       space is Hurewicz, and Hurewicz spaces satisfy Split(Λ, Λ), so a positive answer is
-      consistent with ZFC. Whether a negative answer is also consistent is not settled here.
+      consistent with ZFC.
     points: 10
   - resolution: consistent
     side: consistent_not

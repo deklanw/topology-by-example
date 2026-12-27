@@ -40,6 +40,5 @@ awards:
       sets with empty intersection. Since T is a Souslin tree, any choice of open sets
       containing them has a common point in the closures, so the tree is not countably
       paracompact. Souslin trees consistently exist, so ZFC does not prove that collectionwise
-      Hausdorff omega_1-trees are countably paracompact. Whether this can consistently hold for
-      all such trees is not decided here.
+      Hausdorff omega_1-trees are countably paracompact.
     points: 30
