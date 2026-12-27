@@ -1,6 +1,6 @@
 problem_id: TBE-OP-3446
 awards:
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-27"
     contributor: "Deklan Webster"
@@ -14,7 +14,8 @@ awards:
       sets of forbidden rational intervals yields, inside a nonmetrizable Eberlein compactum
       embedded in a c₀-product, ω₁ points all of whose coordinate projections are nowhere dense.
       Their closure is zero-dimensional and nonmetrizable. In particular the statement holds for
-      all Eberlein compacta of weight greater than ℵ₁. Whether it can fail is not settled here.
+      all Eberlein compacta of weight greater than ℵ₁. This side is Theorem 4.13 of W.
+      Marciszewski, On two problems concerning Eberlein compacta, arXiv:2103.03153.
     points: 30
   - resolution: literature_resolution
     side: consistent_not
