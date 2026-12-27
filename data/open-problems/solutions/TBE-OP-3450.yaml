@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3450
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SokolovCompact.op3450_of_p22
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.certificate
+notes: >-
+  It is consistent with ZFC that the answer is positive: under the P-ideal alternative for
+  stationary subsets of ω₁ (a principle of Dow and Tall), a compact Sokolov space X is
+  metrizable as soon as every point-finite family of nonempty open subsets of C_p(X) is
+  countable. A compact Sokolov space is countably tight and the closures of its countable
+  subsets are metrizable. If it is not metrizable, there are pairs of distinct points (y_α,
+  z_α), α < ω₁, which accumulate at the diagonal along every uncountable set of indices. The
+  countable index sets along which the pairs converge to the diagonal form a P-ideal, and
+  the principle gives an uncountable set E all of whose countable subsets are in it. The
+  sets of all f with f(y_α) < 0 and f(z_α) > 1, α in E, then form an uncountable
+  point-finite family. The hypotheses are those of a model constructed for another problem;
+  only the P-ideal alternative is used.
+points: 30
