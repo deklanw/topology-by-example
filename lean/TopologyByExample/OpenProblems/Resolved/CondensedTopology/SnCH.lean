@@ -5,6 +5,7 @@ Authors: Deklan Webster
 -/
 module
 
+public import TopologyByExample.Axioms.Independence.CH
 public import TopologyByExample.OpenProblems.CondensedTopology.CompactCovering
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.OpenProblems.Resolved.ClosedCompactCovering

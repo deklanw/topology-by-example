@@ -1,14 +1,29 @@
 problem_id: TBE-OP-11802
-resolution: consistent
-side: consistent
-date: "2026-12-31"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: Claude Opus 5.6 / GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.op11802_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-notes: >-
-  The result under CH for TBE-OP-4371 applies to the Hausdorff formulation.
-  This establishes the positive consistency direction.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-31"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.op11802_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      The result under CH for TBE-OP-4371 applies to the Hausdorff formulation.
+      This establishes the positive consistency direction.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.CondensedTopology.not_op11802_of_cohen
+    forcing_declaration: TopologyByExample.OpenProblems.CondensedTopology.op11802CohenConsistent
+    notes: >-
+      In the Cohen model a closed continuous surjection onto a convergent
+      sequence has no compact lift of the range. Both spaces are Hausdorff.
+      The same example gives the negative side of TBE-OP-4371.
+    points: 30
